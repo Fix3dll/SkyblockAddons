@@ -45,8 +45,7 @@
 	"custom": {
 		"modmenu": {
 			"links": {
-				"modmenu.modrinth": "https://modrinth.com/project/F35D4vTL",
-				"modmenu.donate": "https://buymeacoffee.com/fix3dll"
+				"modmenu.modrinth": "https://modrinth.com/project/F35D4vTL"
 			},
 			"update_checker": true
 		},
