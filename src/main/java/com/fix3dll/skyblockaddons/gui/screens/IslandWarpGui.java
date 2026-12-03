@@ -249,7 +249,7 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
         DWARVEN_MINES("Dwarven Mines", 2050, 340),
         DWARVEN_BASE_CAMP("Dwarven Base Camp", 2250, 462),
         CRYSTAL_HOLLOWS("Crystal Hollows", 2050, 96),
-        GOLD_MINE("Gold Mine", 1410, 500),
+        GOLEMFORGE("Golemforge", 1330, 530),
         MUSHROOM_DESERT("Mushroom Desert", 1880, 600),
         THE_BARN("The Barn", 1550, 870),
         HUB("Hub", 560, 820),
@@ -361,7 +361,7 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
         TRAPPER("trapper", "Trapper's Hut", Island.MUSHROOM_DESERT, 190, 85),
         MOBYS_SHOP("glowing", "Moby's Shop", Island.MUSHROOM_DESERT, 165, 165),
 
-        GOLD_MINE("gold", Translations.getMessage("warpMenu.spawn"), Island.GOLD_MINE, 86, 259),
+        GOLEMFORGE("golem", Translations.getMessage("warpMenu.spawn"), Island.GOLEMFORGE, 130, 265),
 
         DEEP_CAVERNS("deep", Translations.getMessage("warpMenu.spawn"), Island.DEEP_CAVERNS, 90, 213),
         CRYSTAL_NUCLEUS("nucleus", "Crystal Nucleus", Island.DEEP_CAVERNS, 150, 380),
