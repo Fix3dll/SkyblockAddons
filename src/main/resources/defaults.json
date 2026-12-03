@@ -569,18 +569,6 @@
       143.0
     ]
   },
-  "DOLPHIN_PET_TRACKER": {
-    "value": false,
-    "anchorPoint": "TOP_LEFT",
-    "coords": [
-      202.66667,
-      25.333336
-    ],
-    "color": -11141121,
-    "settings": {
-      "SHOW_ONLY_HOLDING_FISHING_ROD": false
-    }
-  },
   "SHOW_DUNGEON_TEAMMATE_NAME_OVERLAY": {
     "value": true,
     "settings": {

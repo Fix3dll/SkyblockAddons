@@ -1002,13 +1002,6 @@ public class RenderListener {
                 if (buttonLocation == null && !main.getUtils().isInDungeon()) return;
                 text = Integer.toString(main.getDungeonManager().getDeathCount());
             }
-            case DOLPHIN_PET_TRACKER -> {
-                if (buttonLocation == null && feature.isEnabled(FeatureSetting.SHOW_ONLY_HOLDING_FISHING_ROD)
-                        && !main.getPlayerListener().isHoldingRod()) {
-                    return;
-                }
-                text = TextUtils.formatNumber(main.getPersistentValuesManager().getData().getSeaCreaturesKilled());
-            }
             case DUNGEONS_SECRETS_DISPLAY -> {
                 if (buttonLocation == null && !main.getUtils().isInDungeon()) return;
                 text = "Secrets";
@@ -1198,7 +1191,6 @@ public class RenderListener {
             case SKILL_DISPLAY:
             case BIRCH_PARK_RAINMAKER_TIMER:
             case DUNGEON_DEATH_COUNTER:
-            case DOLPHIN_PET_TRACKER:
             case FIRE_FREEZE_TIMER:
             case THUNDER_BOTTLE_DISPLAY:
             case REMAINING_BAITS_DISPLAY:
@@ -1313,11 +1305,6 @@ public class RenderListener {
                 graphics.guiRenderState.addGuiElement(
                         new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(MORT_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
-                DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
-            }
-            case DOLPHIN_PET_TRACKER -> {
-                renderItem(graphics, ItemUtils.getTexturedHeadItem("DUMMY_DOLPHIN"), x, y);
-
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case DUNGEONS_SECRETS_DISPLAY -> {
