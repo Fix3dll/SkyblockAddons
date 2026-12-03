@@ -1002,13 +1002,6 @@ public class RenderListener {
                 if (buttonLocation == null && !main.getUtils().isInDungeon()) return;
                 text = Integer.toString(main.getDungeonManager().getDeathCount());
             }
-            case ROCK_PET_TRACKER -> {
-                if (buttonLocation == null && feature.isEnabled(FeatureSetting.SHOW_ONLY_HOLDING_MINING_TOOL)
-                        && !main.getPlayerListener().isHoldingMiningTool()) {
-                    return;
-                }
-                text = TextUtils.formatNumber(main.getPersistentValuesManager().getData().getOresMined());
-            }
             case DOLPHIN_PET_TRACKER -> {
                 if (buttonLocation == null && feature.isEnabled(FeatureSetting.SHOW_ONLY_HOLDING_FISHING_ROD)
                         && !main.getPlayerListener().isHoldingRod()) {
@@ -1208,7 +1201,6 @@ public class RenderListener {
             case DOLPHIN_PET_TRACKER:
             case FIRE_FREEZE_TIMER:
             case THUNDER_BOTTLE_DISPLAY:
-            case ROCK_PET_TRACKER:
             case REMAINING_BAITS_DISPLAY:
                 width += 18;
                 height += 9;
@@ -1322,11 +1314,6 @@ public class RenderListener {
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
 
-            }
-            case ROCK_PET_TRACKER -> {
-                renderItem(graphics, ItemUtils.getTexturedHeadItem("DUMMY_ROCK"), x, y);
-
-                DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case DOLPHIN_PET_TRACKER -> {
                 renderItem(graphics, ItemUtils.getTexturedHeadItem("DUMMY_DOLPHIN"), x, y);

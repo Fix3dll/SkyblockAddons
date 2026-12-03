@@ -29,20 +29,29 @@ public enum SkyblockOre {
             () -> !LocationUtils.isOnGlaciteTunnelsLocation() && !LocationUtils.isOn(Island.MINESHAFT),
             BlockType.BLOCK
     ),
+    COBBLESTONE_2(
+            state -> state.is(Blocks.ANDESITE),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE, Island.DEEP_CAVERNS) || LocationUtils.isOn("Coal Mine"),
+            BlockType.BLOCK
+    ),
     COAL_ORE(
             state -> state.is(Blocks.COAL_ORE),
-            () -> LocationUtils.isOn(Island.GOLD_MINE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS)
-                    || LocationUtils.isOn("Coal Mine"),
+            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS) || LocationUtils.isOn("Coal Mine"),
+            BlockType.ORE
+    ),
+    COPPER_ORE(
+            state -> state.is(Blocks.COPPER_ORE),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     IRON_ORE(
             state -> state.is(Blocks.IRON_ORE),
-            () -> LocationUtils.isOn(Island.GOLD_MINE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     GOLD_ORE(
             state -> state.is(Blocks.GOLD_ORE),
-            () -> LocationUtils.isOn(Island.GOLD_MINE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS)
+            () -> LocationUtils.isOn(Island.GOLEMFORGE, Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS)
                     || LocationUtils.isOn("Savanna Woodland"),
             BlockType.ORE
     ),
@@ -64,13 +73,6 @@ public enum SkyblockOre {
     DIAMOND_ORE(
             state -> state.is(Blocks.DIAMOND_ORE),
             () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
-            BlockType.ORE
-    ),
-
-    // OBSIDIAN SANCTUARY
-    BLOCK_OF_DIAMOND(
-            state -> state.is(Blocks.DIAMOND_BLOCK),
-            () -> LocationUtils.isOn(Island.DEEP_CAVERNS),
             BlockType.ORE
     ),
 
@@ -121,7 +123,7 @@ public enum SkyblockOre {
     ),
     OBSIDIAN(
             state -> state.is(Blocks.OBSIDIAN),
-            () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.CRYSTAL_HOLLOWS, Island.THE_END),
+            () -> LocationUtils.isOn(Island.CRYSTAL_HOLLOWS, Island.THE_END),
             BlockType.BLOCK
     ),
 
@@ -150,10 +152,26 @@ public enum SkyblockOre {
             BlockType.BLOCK
     ),
 
+    PURE_COPPER(
+            state -> state.is(Blocks.RAW_COPPER_BLOCK),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE),
+            BlockType.ORE
+    ),
+    PURE_IRON_2(
+            state -> state.is(Blocks.RAW_IRON_BLOCK),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE),
+            BlockType.ORE
+    ),
+    PURE_GOLD_2(
+            state -> state.is(Blocks.RAW_GOLD_BLOCK),
+            () -> LocationUtils.isOn(Island.GOLEMFORGE),
+            BlockType.ORE
+    ),
+
     // DWARVEN BLOCKS
     PURE_COAL(
             state -> state.is(Blocks.COAL_BLOCK),
-            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS) || LocationUtils.isOn("Coal Mine"),
             BlockType.ORE
     ),
     PURE_IRON(
@@ -168,22 +186,22 @@ public enum SkyblockOre {
     ),
     PURE_LAPIS(
             state -> state.is(Blocks.LAPIS_BLOCK),
-            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     PURE_REDSTONE(
             state -> state.is(Blocks.REDSTONE_BLOCK),
-            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     PURE_EMERALD(
             state -> state.is(Blocks.EMERALD_BLOCK),
-            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     PURE_DIAMOND(
             state -> state.is(Blocks.DIAMOND_BLOCK),
-            () -> LocationUtils.isOn(Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
+            () -> LocationUtils.isOn(Island.DEEP_CAVERNS, Island.DWARVEN_MINES, Island.CRYSTAL_HOLLOWS),
             BlockType.ORE
     ),
     PURE_QUARTZ(
