@@ -198,8 +198,8 @@ public abstract class SkyblockAddonsScreen extends Screen {
         List<AbstractWidget> socials = List.of(
 //                new ButtonSocial(width / 2 + 175, 30, EnumUtils.Social.DISCORD),
                 new ButtonSocial(width / 2D + 125, 30, EnumUtils.Social.MODRINTH),
-                new ButtonSocial(width / 2D + 150, 30, EnumUtils.Social.GITHUB),
-                new ButtonSocial(width / 2D + 175, 30, EnumUtils.Social.BUYMEACOFFEE)
+                new ButtonSocial(width / 2D + 150, 30, EnumUtils.Social.GITHUB)
+                //new ButtonSocial(width / 2D + 175, 30, EnumUtils.Social.BUYMEACOFFEE)
         );
 
         for (AbstractWidget social : socials) {
