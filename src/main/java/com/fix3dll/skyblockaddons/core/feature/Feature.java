@@ -104,7 +104,6 @@ public enum Feature {
     SVEN_SLAYER_TRACKER(118, "settings.svenSlayerTracker", new FeatureGuiData(DrawType.SLAYER_TRACKERS, ColorCode.WHITE)),
     DRAGON_STATS_TRACKER(125, "settings.dragonStatsTracker", new FeatureGuiData(DrawType.DRAGON_STATS_TRACKER, ColorCode.WHITE)),
     DUNGEON_DEATH_COUNTER(136, "settings.dungeonDeathCounter", new FeatureGuiData(DrawType.TEXT, ColorCode.RED)),
-    DOLPHIN_PET_TRACKER(139, "settings.dolphinPetTracker", new FeatureGuiData(DrawType.TEXT, ColorCode.AQUA)),
     SHOW_DUNGEON_TEAMMATE_NAME_OVERLAY(140, "settings.dungeonsTeammateNameOverlay", null),
     SHOW_STACKING_ENCHANT_PROGRESS(141, "settings.stackingEnchantProgress", new FeatureGuiData(ColorCode.RED)),
     DUNGEONS_SECRETS_DISPLAY(142, "settings.dungeonsSecretsDisplay", new FeatureGuiData(DrawType.TEXT, ColorCode.GRAY)),
