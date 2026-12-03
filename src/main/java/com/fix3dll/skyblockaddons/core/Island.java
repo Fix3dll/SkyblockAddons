@@ -8,7 +8,7 @@ import lombok.Setter;
 public enum Island {
     PRIVATE_ISLAND("Private Island", "dynamic"),
     HUB("Hub", "hub"),
-    GOLD_MINE("Gold Mine", "mining_1"),
+    GOLEMFORGE("Golemforge", "mining_1"),
     DEEP_CAVERNS("Deep Caverns", "mining_2"),
     DWARVEN_MINES("Dwarven Mines", "mining_3"),
     SPIDERS_DEN("Spider's Den", "combat_1"),

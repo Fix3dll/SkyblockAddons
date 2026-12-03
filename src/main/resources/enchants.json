@@ -919,18 +919,6 @@
         "LEGGINGS"
       ]
     },
-    "smelting touch": {
-      "goodLevel": 1,
-      "loreName": "Smelting Touch",
-      "maxLevel": 1,
-      "nbtName": "smelting_touch",
-      "appliedTo": [
-        "PICKAXE",
-        "DRILL",
-        "GAUNTLET",
-        "SHOVEL"
-      ]
-    },
     "smite": {
       "goodLevel": 5,
       "loreName": "Smite",
@@ -1733,7 +1721,6 @@
   "ENCHANT_POOLS": [
     [
       "silk_touch",
-      "smelting_touch",
       "fortune"
     ],
     [

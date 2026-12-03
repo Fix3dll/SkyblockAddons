@@ -26,6 +26,10 @@ public enum ItemType {
     WAND("WAND"),
     VACUUM("VACUUM"),
     FARMING_TOOL("FARMING TOOL"),
+    CHISEL("CHISEL"),
+    FISHING_NET("FISHING NET"),
+    LASSO("LASSO"),
+    WATERING_CAN("WATERING CAN"),
 
     // Armor
     HELMET("HELMET"),
@@ -50,6 +54,27 @@ public enum ItemType {
     FOREST_SHARD("FOREST SHARD"),
     WATER_SHARD("WATER SHARD"),
     SACK("SACK"),
+    ABILITY_SCROLL("ABILITY SCROLL"),
+    ARROW_POISON("ARROW POISON"),
+    ARROW("ARROW"),
+    BAIT("BAIT"),
+    BLOCK("BLOCK"),
+    BOOSTER("BOOSTER"),
+    CAPSULE("CAPSULE"),
+    DWARVEN_METAL("DWARVEN METAL"),
+    DYE("DYE"),
+    GARDEN_CHIP("GARDEN CHIP"),
+    GEMSTONE("GEMSTONE"),
+    MUTATION("MUTATION"),
+    ORE("ORE"),
+    PET_ITEM("PET ITEM"),
+    PORTAL("PORTAL"),
+    REFORGE_STONE("REFORGE STONE"),
+    ROD_PART("ROD PART"),
+    SALT("SALT"),
+    TRAP("TRAP"),
+    TRAVEL_SCROLL("TRAVEL SCROLL"),
+    TROPHY("TROPHY"),
     /** Used when the item has only a rarity and no item type */
     OTHER("");
 
