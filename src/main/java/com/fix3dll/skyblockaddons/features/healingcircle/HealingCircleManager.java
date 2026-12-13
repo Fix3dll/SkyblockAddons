@@ -6,16 +6,17 @@ import com.fix3dll.skyblockaddons.utils.ColorUtils;
 import com.fix3dll.skyblockaddons.utils.DrawUtils;
 import com.fix3dll.skyblockaddons.utils.MathUtils;
 import com.google.common.collect.Sets;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.DebugPrimitiveRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -27,27 +28,26 @@ import static com.fix3dll.skyblockaddons.core.feature.FeatureSetting.HEALING_CIR
 
 public class HealingCircleManager {
 
-    public static final RenderPipeline HEALING_CIRCLE_PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder()
-                    .withBindGroupLayout(BindGroupLayouts.PROJECTION)
-                    .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-                    .withLocation("sba_healing_circle")
-                    .withVertexShader("core/position_color")
-                    .withFragmentShader("core/position_color")
-                    .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-                    .withCull(false)
-                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-                    .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .build()
-    );
+    public static final RenderPipeline HEALING_CIRCLE_PIPELINE = RenderPipeline.builder()
+            .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+            .withLocation("sba_healing_circle")
+            .withVertexShader("core/position_color")
+            .withFragmentShader("core/position_color")
+            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+            .withCull(false)
+            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .build();
 
     private static final RenderType HEALING_CIRCLE = RenderType.create(
             "sba_healing_circle",
-            RenderSetup.builder(HEALING_CIRCLE_PIPELINE)
+            RenderSetup.builder(stage -> stage == null
+                            ? HEALING_CIRCLE_PIPELINE
+                            : RenderPipelines.debugPrimitive(new RenderPipelines.DebugPrimitiveParameters(DebugPrimitiveRenderPipelineVariant.QUADS, stage)))
                     .affectsCrumbling()
                     .sortOnUpload()
-                    .setOitPipelines(RenderPipelines.OIT_DEBUG_QUADS)
                     .createRenderSetup()
     );
 
@@ -79,7 +79,7 @@ public class HealingCircleManager {
         }
     }
 
-    public static void renderHealingCircleOverlays(LevelRenderContext levelRenderContext) {
+    public static void renderHealingCircleOverlays(LevelSubmitContext levelSubmitContext) {
         Feature feature = Feature.SHOW_HEALING_CIRCLE_WALL;
         if (main.getUtils().isOnSkyblock() && feature.isEnabled()) {
 
@@ -103,8 +103,8 @@ public class HealingCircleManager {
                                     )
                             )
                     );
-                    levelRenderContext.submitNodeCollector().submitCustomGeometry(
-                            levelRenderContext.poseStack(),
+                    levelSubmitContext.submitNodeCollector().submitCustomGeometry(
+                            levelSubmitContext.poseStack(),
                             HEALING_CIRCLE,
                             (pose, buffer) -> DrawUtils.drawCylinder(
                                     pose,

@@ -6,8 +6,8 @@ import com.fix3dll.skyblockaddons.utils.EnumUtils.FeatureCredit;
 import com.mojang.blaze3d.Blaze3D;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -30,8 +30,8 @@ public class ButtonCredit extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        this.isHovered = isHovered(mouseX, mouseY);
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
         float alphaMultiplier = calculateAlphaMultiplier();
         int color = ARGB.white(alphaMultiplier * (this.isHovered ? 1F : 0.7F));
         if (feature.isRemoteDisabled()) {
@@ -41,7 +41,7 @@ public class ButtonCredit extends ButtonFeature {
         Matrix3x2fStack poseStack = graphics.pose();
         poseStack.pushMatrix();
         poseStack.scale(scale, scale);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, WEB, getX(), getY(), 0, 0, 12, 12, 12, 12, color);
+        graphics.blit(GuiPipeline.TEXTURED, WEB, getX(), getY(), 0, 0, 12, 12, 12, 12, color);
         poseStack.popMatrix();
     }
 

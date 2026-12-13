@@ -66,9 +66,11 @@ public class ButtonSolid extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         float alphaMultiplier = calculateAlphaMultiplier();
         int alpha = alphaMultiplier == 1F ? 255 : (int) (255 * alphaMultiplier);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         this.isHovered = isHovered(mouseX, mouseY);
         if (isHovered && descriptionTranslationKey != null) {
             graphics.setTooltipForNextFrame(MC.font, Component.literal(Translations.getMessage(descriptionTranslationKey)), mouseX, mouseY);

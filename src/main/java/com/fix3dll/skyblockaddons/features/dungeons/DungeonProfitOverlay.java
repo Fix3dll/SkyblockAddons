@@ -17,15 +17,14 @@ import com.fix3dll.skyblockaddons.utils.ItemUtils;
 import com.fix3dll.skyblockaddons.utils.TextUtils;
 import com.fix3dll.skyblockaddons.utils.Utils;
 import com.fix3dll.skyblockaddons.utils.data.skyblockdata.ItemsData;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -129,7 +128,7 @@ public class DungeonProfitOverlay {
         for (ItemStack stack : container.getItems().reversed()) {
             if (!isKismetUsed && stack.getItem() == Items.REDSTONE_TORCH) {
                 for (Component loreLine : ItemUtils.getItemLoreComponent(stack).reversed()) {
-                    isKismetUsed = loreLine.visit((style, text) -> {
+                    isKismetUsed = loreLine.visitUnbounded((style, text) -> {
                         if (style.isStrikethrough() && text.equals("Kismet Feather")) {
                             return Optional.of(true); // Target found, interrupt the traversal
                         }
@@ -661,11 +660,8 @@ public class DungeonProfitOverlay {
      * No-op if the feature is disabled or no overlay data is cached.
      * @param screen    the currently open screen
      * @param graphics  the current render context
-     * @param mouseX    current mouse x in GUI coordinates
-     * @param mouseY    current mouse y in GUI coordinates
-     * @param tickDelta partial tick for animations (currently unused)
      */
-    public static void render(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
+    public static void render(Screen screen, GuiGraphicsExtractor graphics) {
         if (Feature.DUNGEON_PROFIT_OVERLAY.isDisabled()) return;
         if (!(screen instanceof ContainerScreen cs)) return;
 
@@ -694,7 +690,7 @@ public class DungeonProfitOverlay {
         int textY = y + PADDING + 2;
 
         Feature feature = Feature.DUNGEON_PROFIT_OVERLAY;
-        RenderPipeline pipeline = feature.isChroma() ? DrawUtils.CHROMA_TEXT : RenderPipelines.GUI_TEXTURED;
+        GuiPipeline pipeline = feature.isChroma() ? DrawUtils.CHROMA_TEXT : GuiPipeline.TEXTURED;
         graphics.blitSprite(pipeline, DUNGEON_PROFIT_LOCATION, x, y, bgWidth, height, feature.getColor());
 
         TextStyle previousStyle = (TextStyle) Feature.TEXT_STYLE.getValue();
@@ -713,6 +709,8 @@ public class DungeonProfitOverlay {
 
         if (overlay.entries() != null && overlay.tooltips() != null) {
             List<CroesusEntry> entries = overlay.entries();
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             int startY = y + PADDING + 2;
             if (mouseX >= textX && mouseX <= textX + maxWidth && mouseY >= startY) {
                 int hoverIndex = (mouseY - startY) / rowSpacing;

@@ -9,13 +9,12 @@ import com.fix3dll.skyblockaddons.features.slots.EquipmentSlots;
 import com.fix3dll.skyblockaddons.mixin.hooks.HudHook;
 import com.fix3dll.skyblockaddons.utils.DrawUtils;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.EffectsInInventory;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,8 +37,8 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
         super(menu, recipeBookComponent, playerInventory, title);
     }
 
-    @WrapWithCondition(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
-    public boolean sba$renderEffects(EffectsInInventory instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+    public boolean sba$renderEffects(EffectsInInventory instance, GuiGraphicsExtractor graphics) {
         return HudHook.renderEffectsHud;
     }
 
@@ -47,16 +46,16 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
      * {@link AbstractRecipeBookScreen} does not call {@code super.extractRenderState}, so the equivalent injection in
      * {@code AbstractContainerScreenMixin} never runs for this screen.
      */
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("RETURN"))
-    public void sba$drawContainerPreviews(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        ContainerPreviewManager.drawContainerPreviews(graphics, this, mouseX, mouseY);
+    @Inject(method = "extractRenderState", at = @At("RETURN"))
+    public void sba$drawContainerPreviews(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        ContainerPreviewManager.drawContainerPreviews(graphics, this);
     }
 
-    @Inject(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V", shift = At.Shift.AFTER))
-    public void sba$renderEqs(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    @Inject(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V", shift = At.Shift.AFTER))
+    public void sba$renderEqs(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (SkyblockEquipment.equipmentsInInventory()) {
             Feature feature = Feature.EQUIPMENTS_IN_INVENTORY;
-            RenderPipeline pipeline = feature.isChroma() ? DrawUtils.CHROMA_TEXT : RenderPipelines.GUI_TEXTURED;
+            GuiPipeline pipeline = feature.isChroma() ? DrawUtils.CHROMA_TEXT : GuiPipeline.TEXTURED;
             int panelX = this.leftPos + EquipmentSlots.PANEL_X;
             graphics.blit(pipeline, sba$equipmentPanel, panelX, this.topPos, 0.0F, 0.0F, EquipmentSlots.PANEL_WIDTH, EquipmentSlots.PANEL_HEIGHT, 256, 256, feature.getColor());
             if (feature.isEnabled(FeatureSetting.PET_PANEL)) {

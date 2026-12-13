@@ -796,7 +796,7 @@ public class Utils {
         if (block == Blocks.GLASS_PANE && dyeColor == null) {
             return true;
         } else if (block instanceof StainedGlassPaneBlock stainedBlock) {
-            return dyeColor == null || stainedBlock.getColor() == dyeColor;
+            return dyeColor == null || stainedBlock.color == dyeColor;
         }
         return false;
     }

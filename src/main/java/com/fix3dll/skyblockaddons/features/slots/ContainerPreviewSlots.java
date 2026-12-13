@@ -59,7 +59,7 @@ public final class ContainerPreviewSlots {
         for (int i = 0; i < size; i++) {
             PreviewSlot slot = slots[i];
             if (slot.isActive()) {
-                screen.extractSlot(graphics, slot, mouseX, mouseY);
+                slot.widget(screen.imageWidth).extractRenderState(graphics);
             }
         }
 

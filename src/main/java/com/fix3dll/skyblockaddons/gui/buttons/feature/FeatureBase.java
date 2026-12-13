@@ -10,8 +10,8 @@ import com.fix3dll.skyblockaddons.utils.DrawUtils;
 import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import com.fix3dll.skyblockaddons.utils.objects.Pair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -53,11 +53,11 @@ public class FeatureBase extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         float alphaMultiplier = calculateAlphaMultiplier();
         int alpha = alphaMultiplier == 1F ? 255 : (int) (255 * alphaMultiplier);
         if (alpha < 4) alpha = 4;
-        this.isHovered = isHovered(mouseX, mouseY);
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
 
         int color, fontColor;
         if (feature.isRemoteDisabled()) {
@@ -141,12 +141,12 @@ public class FeatureBase extends ButtonFeature {
                 Identifier langSprite = main.getUtils().isHalloween()
                         ? HALLOWEEN
                         : ((Language) Feature.LANGUAGE.getValue()).getIdentifier();
-                graphics.blit(RenderPipelines.GUI_TEXTURED, langSprite, (int) (getX() + width / 2F - 20), getY() + 20, 0, 0, 38, 30, 38, 30, -1);
+                graphics.blit(GuiPipeline.TEXTURED, langSprite, (int) (getX() + width / 2F - 20), getY() + 20, 0, 0, 38, 30, 38, 30, -1);
             } catch (Exception ex) {
                 LOGGER.catching(ex);
             }
         } else if (feature == Feature.EDIT_LOCATIONS) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_MOVE, (int) (getX() + width / 2F - 12), getY() + 22, 0, 0, 25, 25, 25, 25, -1);
+            graphics.blit(GuiPipeline.TEXTURED, GUI_MOVE, (int) (getX() + width / 2F - 12), getY() + 22, 0, 0, 25, 25, 25, 25, -1);
         }
 
         if (feature.isRemoteDisabled()) {

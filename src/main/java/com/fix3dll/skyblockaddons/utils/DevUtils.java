@@ -410,9 +410,7 @@ public class DevUtils {
         BlockPos blockPos = blockTarget.getBlockPos();
 
         BlockState blockState = MC.level.getBlockState(blockPos);
-        if (!MC.level.isDebug()) {
-            blockState = blockState.getBlock().withPropertiesOf(blockState);
-        }
+        blockState = blockState.getBlock().withPropertiesOf(blockState);
 
         BlockEntity blockEntity = MC.level.getBlockEntity(blockPos);
         CompoundTag nbt = new CompoundTag();

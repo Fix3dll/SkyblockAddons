@@ -7,8 +7,8 @@ import com.fix3dll.skyblockaddons.gui.screens.SkyblockAddonsGui;
 import com.fix3dll.skyblockaddons.utils.EnumUtils.GUIType;
 import com.fix3dll.skyblockaddons.utils.EnumUtils.GuiTab;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -28,13 +28,13 @@ public class ButtonSettings extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         // Alpha multiplier is from 0 to 1, multiplying it creates the fade effect.
         float alphaMultiplier = calculateAlphaMultiplier();
         int color = ARGB.white(this.isHovered ? 1F : alphaMultiplier * 0.7F);
-        this.isHovered = isHovered(mouseX, mouseY);
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GEAR, getX(), getY(), 0, 0, width, height, width, height, color);
+        graphics.blit(GuiPipeline.TEXTURED, GEAR, getX(), getY(), 0, 0, width, height, width, height, color);
     }
 
     @Override

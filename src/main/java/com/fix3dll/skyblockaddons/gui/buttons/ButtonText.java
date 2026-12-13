@@ -17,7 +17,7 @@ public class ButtonText extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         int x = getX();
         int y = getY();
 

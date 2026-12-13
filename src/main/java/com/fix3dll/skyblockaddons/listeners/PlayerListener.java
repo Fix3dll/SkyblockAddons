@@ -90,6 +90,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.chicken.ChickenSoundVariants;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.cubemob.MagmaCube;
 import net.minecraft.world.entity.player.Player;
@@ -150,7 +151,7 @@ public class PlayerListener {
     // All Rat pet sounds as instance with their respective sound categories, except the sound when it lays a cheese
     private static final ObjectOpenHashSet<RatSound> RAT_SOUNDS = ObjectOpenHashSet.of(
             new RatSound(SoundEvents.BAT_AMBIENT.location(),1.0F, 1.1904762F),
-            new RatSound(SoundEvents.CHICKEN_STEP.value().location(),0.15F, 1.0F)
+            new RatSound(SoundEvents.CHICKEN_SOUNDS.get(ChickenSoundVariants.SoundSet.CLASSIC).adultSounds().stepSound().orElseThrow().value().location(),0.15F, 1.0F)
     );
 
     private long lastWorldJoin = -1;

@@ -188,7 +188,7 @@ public class SettingsGui extends SkyblockAddonsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (reInit) {
             reInit = false;
             init();
@@ -207,7 +207,7 @@ public class SettingsGui extends SkyblockAddonsScreen {
 
         if (alpha < 4) alpha = 4; // Text under 4 alpha appear 100% transparent for some reason o.O
         int defaultBlue = ColorUtils.getDefaultBlue(alpha * 2);
-        drawDefaultTitleText(graphics, mouseX, mouseY, partialTick, this, alpha * 2);
+        drawDefaultTitleText(graphics, this, alpha * 2);
 
         boolean scissorEnabled = false;
         if (feature != Feature.LANGUAGE) {
@@ -231,7 +231,7 @@ public class SettingsGui extends SkyblockAddonsScreen {
             });
         }
 
-        this.drawSettingsScreen(graphics, mouseX, mouseY, partialTick); // Draw buttons.
+        this.drawSettingsScreen(graphics); // Draw buttons.
 
         if (scissorEnabled) {
             graphics.disableScissor();
@@ -240,7 +240,7 @@ public class SettingsGui extends SkyblockAddonsScreen {
             }
         }
 
-        scrollIgnoredButtons.forEach(renderable -> renderable.extractRenderState(graphics, mouseX, mouseY, partialTick));
+        scrollIgnoredButtons.forEach(renderable -> renderable.extractRenderState(graphics));
     }
 
     /**
@@ -678,17 +678,17 @@ public class SettingsGui extends SkyblockAddonsScreen {
         addRenderableWidget(button);
     }
 
-    protected void drawSettingsScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawSettingsScreen(GuiGraphicsExtractor graphics) {
         if (this.firstDraw) {
             sortButtonList();
             this.firstDraw = false;
         }
 
-        this.extractBackground(graphics, mouseX, mouseY, partialTick);
+        this.extractBackground(graphics);
 
         for (Renderable renderable : this.renderables) {
             if (!scrollIgnoredButtons.contains(renderable)) {
-                renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                renderable.extractRenderState(graphics);
             }
         }
     }

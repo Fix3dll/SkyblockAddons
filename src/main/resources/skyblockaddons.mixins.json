@@ -40,9 +40,11 @@
     "MultiPlayerGameModeMixin",
     "ParticleEngineMixin",
     "ParticleMixin",
+    "PlayerTabOverlayMixin",
     "PreparedRenderTypeMixin",
     "RecipeBookComponentMixin",
     "ScreenMixin",
+    "SlotWidgetMixin",
     "SoundEngineMixin",
     "WakeParticleMixin"
   ],

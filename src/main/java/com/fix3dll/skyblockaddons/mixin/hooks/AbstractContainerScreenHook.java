@@ -23,13 +23,14 @@ import com.fix3dll.skyblockaddons.utils.Utils;
 import com.fix3dll.skyblockaddons.utils.objects.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -48,6 +49,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.apache.commons.lang3.StringUtils;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Arrays;
@@ -115,15 +117,16 @@ public class AbstractContainerScreenHook {
                     && main.getPersistentValuesManager().getLockedSlots().contains(slotNum)
                     && (slotNum >= 9 || container instanceof InventoryMenu && slotNum >= 5)) {
                 graphics.fill(x + 4, y + 4, x + widthHeight - 4, y + widthHeight - 4, OVERLAY_RED);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, LOCK, hoveredSlot.x, hoveredSlot.y, 0, 0, 16, 16, 256, 256, ARGB.white(0.4F));
+                graphics.blit(GuiPipeline.TEXTURED, LOCK, x + 4, y + 4, 0, 0, 16, 16, 256, 256, ARGB.white(0.4F));
                 return false;
             }
         }
         return true;
     }
 
-    public static void renderSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        if (slot instanceof VirtualSlot) return;
+    public static void renderSlot(GuiGraphicsExtractor graphics, SlotWidget slotWidget) {
+        Slot slot = slotWidget.slot();
+        if (slot instanceof VirtualSlot || !slot.isActive()) return;
 
         if (MC.player != null && slot != null && Feature.LOCK_SLOTS.isEnabled() && main.getUtils().isOnSkyblock()) {
             if (Feature.LOCK_SLOTS.isEnabled(FeatureSetting.DRAW_LOCK_ONLY_WHEN_HOVERED)) return;
@@ -132,13 +135,14 @@ public class AbstractContainerScreenHook {
             int slotNum = slot.index + main.getInventoryUtils().getSlotDifference(container);
             if (main.getPersistentValuesManager().getLockedSlots().contains(slotNum)
                     && (slotNum >= 9 || container instanceof InventoryMenu && slotNum >= 5)) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, LOCK, slot.x, slot.y, 0, 0, 16, 16, 256, 256, ARGB.white(0.4F));
+                graphics.blit(GuiPipeline.TEXTURED, LOCK, slotWidget.getX() + 1, slotWidget.getY() + 1, 0, 0, 16, 16, 256, 256, ARGB.white(0.4F));
             }
         }
     }
 
-    public static void keyPressed(Slot hoveredSlot, int keyCode, CallbackInfoReturnable<Boolean> cir) {
+    public static void keyPressed(@Nullable SlotWidget slotWidget, int keyCode, CallbackInfoReturnable<Boolean> cir) {
         if (main.getUtils().isOnSkyblock() && MC.player != null) {
+            Slot hoveredSlot = slotWidget != null ? slotWidget.slot() : null;
 
             if (Feature.LOCK_SLOTS.isEnabled() && keyCode != 1 && keyCode != MC.options.keyInventory.key.getValue()) {
                 int slot = main.getUtils().getLastHoveredSlot();
@@ -260,7 +264,7 @@ public class AbstractContainerScreenHook {
         return petsMenuLastClickedButtonRef.getAndSet(null);
     }
 
-    public static void renderReforgeTooltip(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics) {
+    public static void renderReforgeTooltip(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics, int leftPos, int topPos) {
         if (!main.getUtils().isOnSkyblock()) {
             return; // don't draw any overlays outside SkyBlock
         }
@@ -293,8 +297,8 @@ public class AbstractContainerScreenHook {
                                 color = ColorCode.YELLOW.getColor();
                             }
 
-                            int x = slot.x;
-                            int y = slot.y;
+                            int x = leftPos + slot.x;
+                            int y = topPos + slot.y;
 
                             int stringWidth = MC.font.width(reforge);
                             float renderX = x - 28 - stringWidth / 2F;
@@ -312,7 +316,7 @@ public class AbstractContainerScreenHook {
         }
     }
 
-    public static void renderLast(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int leftPos, int topPos) {
+    public static void renderLast(GuiGraphicsExtractor graphics, int leftPos, int topPos) {
         if (!main.getUtils().isOnSkyblock()) {
             return; // don't draw any overlays outside SkyBlock
         }
@@ -351,7 +355,7 @@ public class AbstractContainerScreenHook {
             y = textFieldMatches.getY() - enchantsToIncludeHeight - 1;
             drawSplitString(graphics, ENCHANTS_TO_INCLUDE, x, y, maxStringWidth, defaultBlue);
 
-            textFieldMatches.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            textFieldMatches.extractRenderState(graphics);
             if (StringUtils.isEmpty(textFieldMatches.getValue())) {
                 graphics.text(MC.font, MC.font.plainSubstrByWidth(INCLUSION_EXAMPLE, textFieldMatches.getWidth()), placeholderTextX, placeholderTextY, ColorCode.DARK_GRAY.getColor());
             }
@@ -360,7 +364,7 @@ public class AbstractContainerScreenHook {
             drawSplitString(graphics, ENCHANTS_TO_EXCLUDE, x, y, maxStringWidth, defaultBlue);
 
             placeholderTextY = textFieldExclusions.getY() + (textFieldExclusions.getHeight() - 8) / 2;
-            textFieldExclusions.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            textFieldExclusions.extractRenderState(graphics);
             if (StringUtils.isEmpty(textFieldExclusions.getValue())) {
                 graphics.text(
                         MC.font,

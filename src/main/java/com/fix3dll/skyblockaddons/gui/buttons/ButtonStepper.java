@@ -34,8 +34,10 @@ public class ButtonStepper extends SkyblockAddonsButton {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         int boxColor, fontColor, boxAlpha;
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         this.isHovered = isMouseOver(mouseX, mouseY);
         for (Modifier modifier : Modifier.values()) {
             hitMaximum = hitMaximum(modifier, mouseX, mouseY);

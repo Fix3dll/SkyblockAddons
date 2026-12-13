@@ -2,13 +2,10 @@ package com.fix3dll.skyblockaddons.mixin.transformers;
 
 import com.fix3dll.skyblockaddons.SkyblockAddons;
 import com.fix3dll.skyblockaddons.core.feature.Feature;
-import com.fix3dll.skyblockaddons.features.tablist.TabListParser;
-import com.fix3dll.skyblockaddons.features.tablist.TabListRenderer;
 import com.fix3dll.skyblockaddons.mixin.hooks.FontHook;
 import com.fix3dll.skyblockaddons.mixin.hooks.HudHook;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,19 +23,9 @@ public class HudMixin {
 
     @Shadow @Final private Minecraft minecraft;
 
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractHotbarAndDecorations(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", shift = At.Shift.AFTER))
-    public void sba$onRenderHud_renderListener(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        SkyblockAddons.getInstance().getRenderListener().onRenderHud(guiGraphics, deltaTracker);
-    }
-
-    @Inject(method = "extractTabList", at = @At("HEAD"), cancellable = true)
-    public void sba$renderTabList(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (HudHook.isOnSkyblock() && Feature.COMPACT_TAB_LIST.isEnabled()) {
-            if (TabListParser.getRenderColumns() != null && this.minecraft.options.keyPlayerList.isDown()) {
-                ci.cancel();
-                TabListRenderer.render(guiGraphics);
-            }
-        }
+    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractHotbarAndDecorations(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
+    public void sba$onRenderHud_renderListener(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+        SkyblockAddons.getInstance().getRenderListener().onRenderHud(guiGraphics);
     }
 
     @Inject(method = "extractHearts", at = @At("HEAD"), cancellable = true)
@@ -78,7 +65,7 @@ public class HudMixin {
     }
 
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    public void sba$renderEffects(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void sba$renderEffects(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         HudHook.renderEffectsHud = !HudHook.isOnSkyblock() || Feature.HIDE_EFFECTS_HUD.isDisabled();
 
         if (!HudHook.renderEffectsHud) {

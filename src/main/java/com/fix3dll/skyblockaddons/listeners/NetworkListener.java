@@ -95,7 +95,7 @@ public class NetworkListener {
             SlayerQuest activeQuest = main.getUtils().getSlayerQuest();
             if (!LocationUtils.isOnSlayerLocation(activeQuest)) return;
 
-            int entityID = takeItemPacket.getItemId();
+            int entityID = takeItemPacket.itemId();
             Entity entity = level.getEntity(entityID);
 
             if (!(entity instanceof ItemEntity itemEntity)) return;

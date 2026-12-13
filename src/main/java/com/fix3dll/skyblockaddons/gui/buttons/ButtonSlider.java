@@ -3,11 +3,10 @@ package com.fix3dll.skyblockaddons.gui.buttons;
 import com.fix3dll.skyblockaddons.utils.MathUtils;
 import com.fix3dll.skyblockaddons.utils.TextUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.NonNull;
 
 public class ButtonSlider extends SkyblockAddonsButton {
@@ -37,7 +36,9 @@ public class ButtonSlider extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         this.isHovered = isHovered(mouseX, mouseY);
         int boxAlpha = this.isHovered ? 170 : 100;
         graphics.fill(getX(), getY(), getX() + width, getY() + height, main.getUtils().getDefaultColor(boxAlpha));
@@ -56,12 +57,12 @@ public class ButtonSlider extends SkyblockAddonsButton {
             if (this.dragging && previousDoubleMouseX != doubleMouseX) {
                 previousDoubleMouseX = doubleMouseX;
                 this.normalizedValue = (float) ((doubleMouseX - (getX() + 4)) / (float) (width - 8));
-                this.normalizedValue = Mth.clamp(normalizedValue, 0.0F, 1.0F);
+                this.normalizedValue = Math.clamp(normalizedValue, 0.0F, 1.0F);
                 this.updateDisplayString();
             }
 
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     SPRITES.get(this.active, this.isHovered),
                     getX() + (int) (this.normalizedValue * (float) (this.width - 8)) + 1,
                     this.getY(),
@@ -81,7 +82,7 @@ public class ButtonSlider extends SkyblockAddonsButton {
     @Override
     public void onClick(MouseButtonEvent event, boolean isDoubleClick) {
         this.normalizedValue = (float) (event.x() - (getX() + 4)) / (float) (this.width - 8);
-        this.normalizedValue = Mth.clamp(this.normalizedValue, 0.0F, 1.0F);
+        this.normalizedValue = Math.clamp(this.normalizedValue, 0.0F, 1.0F);
         this.dragging = true;
         this.updateDisplayString();
     }

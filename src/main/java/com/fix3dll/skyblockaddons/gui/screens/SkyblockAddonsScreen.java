@@ -9,11 +9,11 @@ import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -50,12 +50,12 @@ public abstract class SkyblockAddonsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (firstDraw) {
             sortButtonList();
             firstDraw = false;
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
@@ -65,7 +65,7 @@ public abstract class SkyblockAddonsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor guiGraphics) {
     }
 
     /** Returns the last event listener that intersects with the mouse coordinates. */
@@ -104,7 +104,7 @@ public abstract class SkyblockAddonsScreen extends Screen {
      * Draws the default text at the top at bottoms of the GUI.
      * @param screen The screen to draw the text on.
      */
-    protected void drawDefaultTitleText(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, Screen screen, int alpha) {
+    protected void drawDefaultTitleText(GuiGraphicsExtractor graphics, Screen screen, int alpha) {
         int defaultBlue = ColorUtils.getDefaultBlue(alpha);
 
         int height = 85;
@@ -113,7 +113,7 @@ public abstract class SkyblockAddonsScreen extends Screen {
 
         String bannerImageUrl = main.getOnlineData().getBannerImageURL();
         if (bannerImageUrl == null || bannerImageUrl.isEmpty() || !ButtonBanner.bannerRegistered) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, LOGO, (int) (window.getGuiScaledWidth() / 2F - width / 2F), 5, 0, 0, width, height, width, height);
+            graphics.blit(GuiPipeline.TEXTURED, LOGO, (int) (window.getGuiScaledWidth() / 2F - width / 2F), 5, 0, 0, width, height, width, height);
 
             float glowAlpha;
             glowAlpha = System.currentTimeMillis() % TITLE_ANIMATION_MILLIS;
@@ -124,13 +124,13 @@ public abstract class SkyblockAddonsScreen extends Screen {
             }
 
             int color = ARGB.white(glowAlpha);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, LOGO_GLOW, (int) (window.getGuiScaledWidth() / 2F - width / 2F), 5, 0, 0, width, height, width, height, color);
+            graphics.blit(GuiPipeline.TEXTURED, LOGO_GLOW, (int) (window.getGuiScaledWidth() / 2F - width / 2F), 5, 0, 0, width, height, width, height, color);
         } else {
             if (buttonBanner == null) {
                 buttonBanner = new ButtonBanner(this.width / 2.0F - ButtonBanner.WIDTH / 2.0F, 0);
             }
             buttonBanner.setX(this.width / 2 - ButtonBanner.WIDTH / 2);
-            buttonBanner.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+            buttonBanner.extractWidgetRenderState(graphics);
         }
 
         int xOffset = (int) (160 / 1.3F); // see Social.GITHUB

@@ -5,11 +5,10 @@ import com.fix3dll.skyblockaddons.core.ColorCode;
 import com.fix3dll.skyblockaddons.gui.screens.SettingsGui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -85,7 +84,9 @@ public class ButtonCycling extends SkyblockAddonsButton {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int leftColor = main.getUtils().getDefaultColor(isOverLeftButton(mouseX, mouseY) ? 200 : 90);
         int rightColor = main.getUtils().getDefaultColor(isOverRightButton(mouseX, mouseY) ? 200 : 90);
 
@@ -107,10 +108,10 @@ public class ButtonCycling extends SkyblockAddonsButton {
 
         // Arrow buttons are square so width = height
         //noinspection SuspiciousNameCombination
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ARROW_LEFT, getX(), getY(), 0, 0, height, height, height, height, -1);
+        graphics.blit(GuiPipeline.TEXTURED, ARROW_LEFT, getX(), getY(), 0, 0, height, height, height, height, -1);
 
         //noinspection SuspiciousNameCombination
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ARROW_RIGHT, getX() + width - height, getY(), 0, 0, height, height, height, height, -1);
+        graphics.blit(GuiPipeline.TEXTURED, ARROW_RIGHT, getX() + width - height, getY(), 0, 0, height, height, height, height, -1);
 
         // When the title is not fully visible, draw a tooltip showing the entire title.
         if (!name.equals(trimmedName) && isOverText(mouseX, mouseY)) {

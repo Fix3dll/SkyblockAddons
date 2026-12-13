@@ -17,9 +17,23 @@ import org.jspecify.annotations.NonNull;
  */
 public abstract class VirtualSlot extends Slot {
 
+    private VirtualSlotWidget widget;
+
     protected VirtualSlot(Container container, int containerSlot, int x, int y) {
-        super(container, containerSlot, x, y);
+        // Sections only group the screen's own slot widgets, which these never join
+        super(container, containerSlot, x, y, Slot.Section.CONTAINER);
         this.index = -1;
+    }
+
+    /**
+     * The widget this slot is drawn with, recreated only if the container width (the item render seed) changes.
+     * @param containerWidth the screen's {@code imageWidth}, as vanilla uses for the per-slot item seed
+     */
+    public VirtualSlotWidget widget(int containerWidth) {
+        if (this.widget == null || this.widget.getContainerWidth() != containerWidth) {
+            this.widget = new VirtualSlotWidget(this, containerWidth);
+        }
+        return this.widget;
     }
 
     @Override

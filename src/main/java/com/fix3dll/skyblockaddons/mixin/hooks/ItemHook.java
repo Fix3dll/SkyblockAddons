@@ -21,7 +21,7 @@ public class ItemHook {
     public static void getBarWidth(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (main.getUtils().isOnSkyblock() && Feature.SHOW_ITEM_COOLDOWNS.isEnabled() && CooldownManager.isOnCooldown(stack)) {
             cir.setReturnValue(
-                    Mth.clamp(Math.round((float) CooldownManager.getRemainingCooldownPercent(stack) * 13), 0, 13)
+                    Math.clamp(Math.round((float) CooldownManager.getRemainingCooldownPercent(stack) * 13), 0, 13)
             );
         }
     }

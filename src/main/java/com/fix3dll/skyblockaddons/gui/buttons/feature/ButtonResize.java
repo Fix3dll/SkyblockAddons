@@ -4,8 +4,8 @@ import com.fix3dll.skyblockaddons.core.feature.Feature;
 import com.fix3dll.skyblockaddons.core.render.state.FillAbsoluteRenderState;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
@@ -27,16 +27,16 @@ public class ButtonResize extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         this.scale = feature.getGuiScale();
-        this.isHovered = isMouseOver(mouseX, mouseY);
+        this.isHovered = isMouseOver(graphics.mouseX(), graphics.mouseY());
         int color = ARGB.white(this.isHovered ? 1F : 0.25F);
 
         Matrix3x2fStack poseStack = graphics.pose();
         poseStack.pushMatrix();
         poseStack.scale(scale, scale);
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), resizeX - SIZE, resizeY - SIZE, resizeX + SIZE, resizeY + SIZE, color, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), resizeX - SIZE, resizeY - SIZE, resizeX + SIZE, resizeY + SIZE, color, graphics.scissorStack.peek())
         );
         poseStack.popMatrix();
     }

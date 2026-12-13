@@ -682,7 +682,7 @@ public class TextUtils {
 
         };
 
-        root.visit(consumer, Style.EMPTY);
+        root.visitUnbounded(consumer, Style.EMPTY);
 
         return out.toString();
     }

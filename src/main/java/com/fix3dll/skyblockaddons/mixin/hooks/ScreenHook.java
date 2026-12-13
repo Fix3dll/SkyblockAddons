@@ -39,7 +39,7 @@ public class ScreenHook {
     /**
      * @return true if ContainerScreen rendering should be bypassed
      */
-    public static boolean drawScreenIslands(Screen instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public static boolean drawScreenIslands(Screen instance, GuiGraphicsExtractor graphics) {
         if (MC.player == null || !main.getUtils().isOnSkyblock()) {
             return false; // don't draw any overlays outside SkyBlock
         }
@@ -55,7 +55,7 @@ public class ScreenHook {
                 }
 
                 try {
-                    islandWarpGui.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                    islandWarpGui.extractRenderState(graphics);
                 } catch (Throwable ex) {
                     ex.printStackTrace();
                 }

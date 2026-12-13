@@ -209,7 +209,7 @@ public class SkyblockAddonsGui extends SkyblockAddonsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (reInit) {
             reInit = false;
             cancelClose = true;
@@ -224,11 +224,11 @@ public class SkyblockAddonsGui extends SkyblockAddonsScreen {
         drawGradientBackground(graphics, alpha);
 
         if (alpha < 4) alpha = 4; // Text under 4 alpha appear 100% transparent for some reason o.O
-        drawDefaultTitleText(graphics, mouseX, mouseY, partialTick, this, alpha * 2);
+        drawDefaultTitleText(graphics, this, alpha * 2);
 
-        featureSearchBar.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        featureSearchBar.extractRenderState(graphics);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick); // Draw buttons.
+        super.extractRenderState(graphics); // Draw buttons.
 
         // Warning for trying to open "Edit GUI Locations" menu from outside
         if (showWarning) {
@@ -360,7 +360,7 @@ public class SkyblockAddonsGui extends SkyblockAddonsScreen {
         }
 
         if (feature.isNew()) {
-            addRenderableOnly(new ButtonNewTag(x + boxWidth - 15, (int) y + boxHeight - 10));
+            renderables.add(new ButtonNewTag(x + boxWidth - 15, (int) y + boxHeight - 10));
         }
 
         column++;

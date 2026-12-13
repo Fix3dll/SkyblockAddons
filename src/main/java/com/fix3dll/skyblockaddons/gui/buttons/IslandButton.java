@@ -10,8 +10,8 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
@@ -47,8 +47,8 @@ public class IslandButton extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        drawButton(graphics, mouseX, mouseY, true);
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        drawButton(graphics, graphics.mouseX(), graphics.mouseY(), true);
     }
 
     public void drawButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean actuallyDraw) {
@@ -149,7 +149,7 @@ public class IslandButton extends SkyblockAddonsButton {
 
             Matrix3x2fStack poseStack = graphics.pose();
             graphics.guiRenderState.addGuiElement(
-                    new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, RenderListener.textureSetup(island.getIdentifier()), graphics.pose(), x, y, 0, 0, w, h, w, h, color, graphics.scissorStack.peek())
+                    new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, RenderListener.textureSetup(island.getIdentifier()), graphics.pose(), x, y, 0, 0, w, h, w, h, color, graphics.scissorStack.peek())
             );
 
             for (IslandMarkerButton marker : markerButtons) {

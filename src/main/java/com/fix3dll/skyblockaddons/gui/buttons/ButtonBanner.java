@@ -6,9 +6,10 @@ import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -56,8 +57,8 @@ public class ButtonBanner extends SkyblockAddonsButton {
             connection.disconnect();
 
             MC.execute(() -> {
-                DynamicTexture dynamicTexture = new DynamicTexture(() -> banner.toString(), bannerImage);
-                Minecraft.getInstance().getTextureManager().register(banner, dynamicTexture);
+                TextureResources texture = TextureResources.from2dImage(() -> banner.toString(), bannerImage);
+                Minecraft.getInstance().getTextureManager().registerProvider(banner, new ExternalTextureProvider(texture));
                 bannerRegistered = true;
             });
         } catch (IOException ex) {
@@ -95,14 +96,14 @@ public class ButtonBanner extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (bannerRegistered) { // Could have not been loaded yet.
             int imageWidth = bannerImage.getWidth();
             int imageHeight = bannerImage.getHeight();
 
             float alphaMultiplier = calculateAlphaMultiplier();
             this.scale = (float) WIDTH / imageWidth; // max width
-            this.isHovered = isMouseOver(mouseX, mouseY);
+            this.isHovered = isMouseOver(graphics.mouseX(), graphics.mouseY());
             int color = ARGB.white(alphaMultiplier * (this.isHovered ? 1F : 0.8F));
 
             Matrix3x2fStack poseStack = graphics.pose();
@@ -110,7 +111,7 @@ public class ButtonBanner extends SkyblockAddonsButton {
             poseStack.scale(scale);
             int x = Math.round(getX() / scale);
             int y = Math.round(getY() / scale);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, banner, x, y, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight, color);
+            graphics.blit(GuiPipeline.TEXTURED, banner, x, y, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight, color);
             poseStack.popMatrix();
         }
     }

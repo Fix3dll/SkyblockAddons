@@ -9,9 +9,9 @@ import com.fix3dll.skyblockaddons.utils.Utils;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.glyphs.BakedSheetGlyph;
 import net.minecraft.client.renderer.state.gui.GlyphRenderState;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -48,7 +48,7 @@ public class GuiRendererHook {
         }
     }
 
-    public static RenderPipeline replacePipeline(GuiElementRenderState state, Operation<RenderPipeline> original) {
+    public static GuiPipeline replacePipeline(GuiElementRenderState state, Operation<GuiPipeline> original) {
         if (state instanceof GlyphRenderState glyphRenderState
                 && glyphRenderState.renderable() instanceof BakedSheetGlyph.GlyphInstance glyphInstance) {
             TextColor glyphColor = glyphInstance.style().getColor();

@@ -30,8 +30,8 @@ public class ButtonInputFieldWrapper extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        editBox.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        editBox.extractWidgetRenderState(graphics);
     }
 
     @Override

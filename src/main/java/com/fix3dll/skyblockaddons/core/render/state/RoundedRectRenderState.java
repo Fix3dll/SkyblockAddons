@@ -1,7 +1,7 @@
 package com.fix3dll.skyblockaddons.core.render.state;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
 import static net.minecraft.util.Mth.HALF_PI;
 
 public record RoundedRectRenderState(
-        RenderPipeline pipeline,
+        GuiPipeline pipeline,
         TextureSetup textureSetup,
         Matrix3x2f pose,
         float x,
@@ -30,7 +30,7 @@ public record RoundedRectRenderState(
     }
 
     public RoundedRectRenderState(
-            RenderPipeline pipeline,
+            GuiPipeline pipeline,
             TextureSetup textureSetup,
             Matrix3x2f pose,
             float x,

@@ -20,8 +20,8 @@ public class ButtonSettingToggle extends ButtonFeatureToggle {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         graphics.centeredText(
                 MC.font,
                 getMessage(),

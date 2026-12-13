@@ -55,8 +55,8 @@ public class ButtonOpenColorMenu extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.isHovered = isHovered(mouseX, mouseY);
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
         int fontColor, boxAlpha;
         if (this.isHovered) {
             boxAlpha = 170;

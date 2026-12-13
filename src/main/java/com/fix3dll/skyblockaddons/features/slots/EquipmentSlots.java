@@ -6,12 +6,13 @@ import com.fix3dll.skyblockaddons.core.feature.FeatureSetting;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
@@ -19,8 +20,8 @@ import java.util.List;
 
 /**
  * The client-only equipment slots drawn beside the player inventory for {@link Feature#EQUIPMENTS_IN_INVENTORY}.
- * Slot coordinates are relative to the screen's {@code leftPos}/{@code topPos}, matching the matrix vanilla has
- * already translated by while it renders menu slots.
+ * Slot coordinates are relative to the screen's {@code leftPos}/{@code topPos}; {@link #render} translates the matrix
+ * by them.
  */
 public final class EquipmentSlots {
 
@@ -57,45 +58,51 @@ public final class EquipmentSlots {
      * Draws the slots through vanilla's per-slot path, so anything hooking it decorates them as well, and resolves
      * the hover state, highlight and tooltip on our own.
      * <p>
-     * These slots deliberately never become the screen's {@code hoveredSlot}. That field feeds vanilla paths which
+     * These slots deliberately never become the screen's hovered slot. That slot feeds vanilla paths which
      * build packets out of {@link net.minecraft.world.inventory.Slot#index} - container clicks and the bundle
      * {@code ItemSlotMouseAction} - and a client-only slot has no index to give them. Keeping hover local means the
      * set of vanilla methods that can observe these slots stays closed instead of having to be re-audited whenever
      * the game updates.
      * <p>
-     * Coordinates are relative to {@code leftPos}/{@code topPos}, which is the space {@code extractContents} has
-     * already translated the matrix into by the time slots are rendered.
+     * Coordinates are relative to {@code leftPos}/{@code topPos}, while menu slots render in absolute coordinates, so
+     * the matrix is translated here.
      */
     public static void render(
             AbstractContainerScreen<?> screen,
             GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
             int leftPos,
             int topPos
     ) {
         hoveredSlot = null;
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int slotMouseX = mouseX - leftPos;
         int slotMouseY = mouseY - topPos;
+
+        Matrix3x2fStack poseStack = graphics.pose();
+        poseStack.pushMatrix();
+        poseStack.translate((float) leftPos, (float) topPos);
 
         for (EquipmentSlot slot : SLOTS) {
             if (slot.isActive() && isHovering(slot, slotMouseX, slotMouseY)) {
                 hoveredSlot = slot;
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, slot.x - 4, slot.y - 4, 24, 24);
+                graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, slot.x - 4, slot.y - 4, 24, 24);
                 break;
             }
         }
 
         for (EquipmentSlot slot : SLOTS) {
             if (slot.isActive()) {
-                screen.extractSlot(graphics, slot, mouseX, mouseY);
+                slot.widget(screen.imageWidth).extractRenderState(graphics);
             }
         }
 
         if (hoveredSlot != null) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, hoveredSlot.x - 4, hoveredSlot.y - 4, 24, 24);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, hoveredSlot.x - 4, hoveredSlot.y - 4, 24, 24);
             graphics.setTooltipForNextFrame(MC.font, hoveredSlot.getItem(), mouseX, mouseY);
         }
+
+        poseStack.popMatrix();
     }
 
     private static boolean isHovering(EquipmentSlot slot, int slotMouseX, int slotMouseY) {

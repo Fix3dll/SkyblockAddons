@@ -10,20 +10,19 @@ import com.fix3dll.skyblockaddons.gui.buttons.feature.ButtonLocation;
 import com.fix3dll.skyblockaddons.utils.DrawUtils;
 import com.fix3dll.skyblockaddons.utils.EnumUtils.ChromaMode;
 import com.google.common.collect.Maps;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -146,13 +145,13 @@ public class DungeonMapManager {
         }
 
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), x, y, x + size, y + size, 0x55000000, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), x, y, x + size, y + size, 0x55000000, graphics.scissorStack.peek())
         );
         ManualChromaManager.renderingText(feature);
         int color = feature.getColor();
-        RenderPipeline renderType = feature.isChroma() && Feature.CHROMA_MODE.getValue() == ChromaMode.FADE
+        GuiPipeline renderType = feature.isChroma() && Feature.CHROMA_MODE.getValue() == ChromaMode.FADE
                 ? DrawUtils.CHROMA_STANDARD
-                : RenderPipelines.GUI;
+                : GuiPipeline.DEFAULT;
         DrawUtils.renderOutlineAbsolute(graphics, renderType, TextureSetup.noTexture(), x, y, size, size, 1, color);
         ManualChromaManager.doneRenderingText();
 
@@ -252,7 +251,7 @@ public class DungeonMapManager {
                 poseStack.rotateAbout((float) Math.toRadians(ticks), rotationCenterX, rotationCenterY);
             }
 
-            graphics.blit(RenderPipelines.GUI_TEXTURED, DUNGEON_MAP, 0, 0, 0, 0, 128, 128, 128, 128);
+            graphics.blit(GuiPipeline.TEXTURED, DUNGEON_MAP, 0, 0, 0, 0, 128, 128, 128, 128);
         }
         graphics.disableScissor();
         poseStack.popMatrix();
@@ -264,13 +263,13 @@ public class DungeonMapManager {
     private static void drawMap(GuiGraphicsExtractor graphics, MapItemSavedData mapData, MapId mapId, boolean isScoreSummary, float markerScale) {
         TextureManager textureManager = MC.getTextureManager();
         Identifier texture = MC.getMapTextureManager().prepareMapTexture(mapId , mapData);
-        AbstractTexture gpuTextureView = textureManager.getTexture(texture);
+        TextureHandle gpuTextureView = textureManager.getTexture(texture);
         Matrix3x2fStack poseStack = graphics.pose();
 
         graphics.guiRenderState.addGuiElement(
                 new BlitRenderState(
-                        RenderPipelines.GUI_TEXTURED,
-                        TextureSetup.singleTexture(gpuTextureView.getTextureView(), gpuTextureView.getSampler()),
+                        GuiPipeline.TEXTURED,
+                        TextureSetup.singleTexture(gpuTextureView.textureView(), gpuTextureView.sampler()),
                         new Matrix3x2f(poseStack),
                         0, 0, 128, 128, 0.0F, 1.0F, 0.0F, 1.0F, -1,
                         graphics.scissorStack.peek()
@@ -393,7 +392,7 @@ public class DungeonMapManager {
 
             if (markerSkinInfo != null) {
                 graphics.guiRenderState.addGuiElement(
-                        new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), -1.2F, -1.2F, 1.2F, 1.2F, 0xFF000000, graphics.scissorStack.peek())
+                        new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), -1.2F, -1.2F, 1.2F, 1.2F, 0xFF000000, graphics.scissorStack.peek())
                 );
 
                 int color = -1;
@@ -408,9 +407,9 @@ public class DungeonMapManager {
 
                 poseStack.pushMatrix();
                 poseStack.scale(0.25F, 0.25F);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, markerSkinInfo.bodySkinPath, -4, -4, 8.0F, 8, 8, 8, 8, 8, 64, 64, color);
+                graphics.blit(GuiPipeline.TEXTURED, markerSkinInfo.bodySkinPath, -4, -4, 8.0F, 8, 8, 8, 8, 8, 64, 64, color);
                 if (markerSkinInfo.showHat) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, markerSkinInfo.bodySkinPath, -4, -4, 40.0F, 8, 8, 8, 8, 8, 64, 64, color);
+                    graphics.blit(GuiPipeline.TEXTURED, markerSkinInfo.bodySkinPath, -4, -4, 40.0F, 8, 8, 8, 8, 8, 64, 64, color);
                 }
                 poseStack.popMatrix();
             } else {
@@ -423,10 +422,10 @@ public class DungeonMapManager {
                 }
 
                 if (textureAtlasSprite != null) {
-                    AbstractTexture atlasLocation = textureManager.getTexture(textureAtlasSprite.atlasLocation());
+                    TextureHandle atlasLocation = textureManager.getTexture(textureAtlasSprite.atlasLocation());
                     graphics.guiRenderState.addGuiElement(new BlitRenderState(
-                            RenderPipelines.GUI_TEXTURED,
-                            TextureSetup.singleTexture(atlasLocation.getTextureView(), atlasLocation.getSampler()),
+                            GuiPipeline.TEXTURED,
+                            TextureSetup.singleTexture(atlasLocation.textureView(), atlasLocation.sampler()),
                             new Matrix3x2f(poseStack),
                             -1,
                             -1,

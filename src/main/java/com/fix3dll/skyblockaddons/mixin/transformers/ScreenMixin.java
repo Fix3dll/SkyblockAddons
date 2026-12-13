@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ScreenMixin {
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"), cancellable = true)
-    public void sba$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        if (ScreenHook.drawScreenIslands((Screen) (Object) this, graphics, mouseX, mouseY, partialTick)) {
+    public void sba$render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        if (ScreenHook.drawScreenIslands((Screen) (Object) this, graphics)) {
             ci.cancel();
         }
     }

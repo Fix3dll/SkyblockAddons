@@ -11,8 +11,8 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -85,7 +85,7 @@ public class CheckBox {
 
         float uOffset = value ? 16 : 0;
         graphics.guiRenderState.addGuiElement(
-                new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, RenderListener.textureSetup(ICONS), graphics.pose(), scaledX, scaledY, uOffset, 0, 16, 16, 32, 16, -1, graphics.scissorStack.peek())
+                new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, RenderListener.textureSetup(ICONS), graphics.pose(), scaledX, scaledY, uOffset, 0, 16, 16, 32, 16, -1, graphics.scissorStack.peek())
         );
         poseStack.popMatrix();
     }

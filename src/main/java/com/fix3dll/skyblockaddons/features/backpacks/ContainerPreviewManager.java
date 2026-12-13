@@ -18,10 +18,10 @@ import lombok.Getter;
 import lombok.NonNull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.CompoundTag;
@@ -243,7 +243,7 @@ public class ContainerPreviewManager {
         return items;
     }
 
-    public static void drawContainerPreviews(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, int mouseX, int mouseY) {
+    public static void drawContainerPreviews(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen) {
         Feature backpackPreview = Feature.SHOW_BACKPACK_PREVIEW;
 
         if (currentContainerPreview == null) return;
@@ -260,7 +260,8 @@ public class ContainerPreviewManager {
 
         int x = currentContainerPreview.getX();
         int y = currentContainerPreview.getY();
-
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int rows = currentContainerPreview.getNumRows();
         int cols = currentContainerPreview.getNumCols();
 
@@ -308,19 +309,19 @@ public class ContainerPreviewManager {
             // If there is no name, don't render the full top of the chest to make things look cleaner
             if (currentContainerPreview.getName() == null) {
                 // Draw top border
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x, y, 0, 0, squaresEndWidth, topBorder, 256, 256, containerColor);
+                graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x, y, 0, 0, squaresEndWidth, topBorder, 256, 256, containerColor);
                 // Draw left-side and all GUI display rows ("squares")
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x, y + topBorder, 0, textureTopBorder, squaresEndWidth, squaresEndHeight - topBorder, 256, 256, containerColor);
+                graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x, y + topBorder, 0, textureTopBorder, squaresEndWidth, squaresEndHeight - topBorder, 256, 256, containerColor);
             } else {
                 // Draw the top-left of the container
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x, y, 0, 0, squaresEndWidth, squaresEndHeight, 256, 256, containerColor);
+                graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x, y, 0, 0, squaresEndWidth, squaresEndHeight, 256, 256, containerColor);
             }
             // Draw the top-right of the container
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x + squaresEndWidth, y, 169, 0, textureBorder, squaresEndHeight, 256, 256, containerColor);
+            graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x + squaresEndWidth, y, 169, 0, textureBorder, squaresEndHeight, 256, 256, containerColor);
             // Draw the bottom-left of the container
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x, y + squaresEndHeight, 0, 125, squaresEndWidth, textureBorder, 256, 256, containerColor);
+            graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x, y + squaresEndHeight, 0, 125, squaresEndWidth, textureBorder, 256, 256, containerColor);
             // Draw the bottom-right of the container
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, x + squaresEndWidth, y + squaresEndHeight, 169, 125, textureBorder, textureBorder, 256, 256, containerColor);
+            graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, x + squaresEndWidth, y + squaresEndHeight, 169, 125, textureBorder, textureBorder, 256, 256, containerColor);
 
             if (currentContainerPreview.getName() != null) {
                 String name = currentContainerPreview.getName();
@@ -344,7 +345,7 @@ public class ContainerPreviewManager {
                 y = screenHeight - totalHeight;
             }
 
-            graphics.fill(RenderPipelines.GUI, x - 3, y - 3, x + totalWidth, y + totalHeight, getRectColor());
+            graphics.fill(GuiPipeline.DEFAULT, x - 3, y - 3, x + totalWidth, y + totalHeight, getRectColor());
 
             ContainerPreviewSlots.render(screen, graphics, items, cols, 16, x, y, mouseX, mouseY);
             tooltipItem = hoveredItem(items, cols, 16, x, y, mouseX, mouseY);

@@ -7,8 +7,8 @@ import com.fix3dll.skyblockaddons.gui.screens.IslandWarpGui;
 import com.fix3dll.skyblockaddons.listeners.RenderListener;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -34,7 +34,7 @@ public class IslandMarkerButton extends SkyblockAddonsButton {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
     }
 
     public void drawButton(GuiGraphicsExtractor graphics, float islandX, float islandY, float expansion, boolean hovered) {
@@ -55,7 +55,7 @@ public class IslandMarkerButton extends SkyblockAddonsButton {
 
         Matrix3x2fStack poseStack = graphics.pose();
         graphics.guiRenderState.addGuiElement(
-                new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, RenderListener.textureSetup(PORTAL_ICON), graphics.pose(), x, y, 0, 0, width, height, width, height, color, graphics.scissorStack.peek())
+                new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, RenderListener.textureSetup(PORTAL_ICON), graphics.pose(), x, y, 0, 0, width, height, width, height, color, graphics.scissorStack.peek())
         );
 
         if (hovered) {

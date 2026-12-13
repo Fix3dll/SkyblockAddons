@@ -8,8 +8,8 @@ import com.fix3dll.skyblockaddons.gui.screens.LocationEditGui;
 import com.fix3dll.skyblockaddons.listeners.RenderListener;
 import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -34,16 +34,16 @@ public class ButtonColorWheel extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         this.scale = feature.getGuiScale();
-        this.isHovered = isMouseOver(mouseX, mouseY);
+        this.isHovered = isMouseOver(graphics.mouseX(), graphics.mouseY());
         int color = ARGB.white(this.isHovered ? 1F : 0.5F);
 
         Matrix3x2fStack poseStack = graphics.pose();
         poseStack.pushMatrix();
         poseStack.scale(scale, scale);
         graphics.guiRenderState.addGuiElement(
-                new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, RenderListener.textureSetup(COLOR_WHEEL), graphics.pose(), colorWheelX, colorWheelY, 0, 0, 10, 10, 10, 10, color, graphics.scissorStack.peek())
+                new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, RenderListener.textureSetup(COLOR_WHEEL), graphics.pose(), colorWheelX, colorWheelY, 0, 0, 10, 10, 10, 10, color, graphics.scissorStack.peek())
         );
         poseStack.popMatrix();
     }

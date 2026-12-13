@@ -6,8 +6,8 @@ import com.fix3dll.skyblockaddons.gui.screens.SkyblockAddonsGui;
 import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -30,10 +30,10 @@ public class ButtonArrow extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         // Alpha multiplier is from 0 to 1, multiplying it creates the fade effect.
         float alphaMultiplier = calculateAlphaMultiplier();
-        this.isHovered = isHovered(mouseX, mouseY);
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
 
         int color;
         if (max) {
@@ -42,7 +42,7 @@ public class ButtonArrow extends SkyblockAddonsButton {
             color = ARGB.white(this.isHovered ? 1F : alphaMultiplier * 0.7F);
         }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, arrowType.identifier, getX(), getY(), 0, 0, width, height, width, height, color);
+        graphics.blit(GuiPipeline.TEXTURED, arrowType.identifier, getX(), getY(), 0, 0, width, height, width, height, color);
     }
 
     @Override

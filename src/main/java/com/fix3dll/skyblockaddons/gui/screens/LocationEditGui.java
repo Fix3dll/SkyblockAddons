@@ -24,11 +24,11 @@ import com.mojang.blaze3d.platform.Window;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
@@ -136,9 +136,11 @@ public class LocationEditGui extends SkyblockAddonsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         this.guiGraphicsExtractor = graphics;
         Snap[] snaps = checkSnapping();
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         onMouseMove(mouseX, mouseY, snaps);
 
@@ -159,10 +161,10 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                     ? ColorCode.RED.getColor(127)
                     : ColorCode.YELLOW.getColor(127);
             graphics.guiRenderState.addGuiElement(
-                    new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), x -4, y - 4, x + 4, y + 4, color, graphics.scissorStack.peek())
+                    new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), x -4, y - 4, x + 4, y + 4, color, graphics.scissorStack.peek())
             );
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick); // Draw buttons.
+        super.extractRenderState(graphics); // Draw buttons.
 
         if (snaps != null) {
             for (Snap snap : snaps) {
@@ -190,7 +192,7 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                         color = 0xFFFF0000;
                     }
                     graphics.guiRenderState.addGuiElement(
-                            new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), left, top, right, bottom, color, graphics.scissorStack.peek())
+                            new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), left, top, right, bottom, color, graphics.scissorStack.peek())
                     );
                 }
             }
@@ -416,7 +418,7 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                                 if (horizontalSnap == null || thisSnap.getHeight() < horizontalSnap.getHeight()) {
                                     if (Feature.DEVELOPER_MODE.isEnabled() && guiGraphicsExtractor != null) {
                                         guiGraphicsExtractor.guiRenderState.addGuiElement(
-                                                new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), guiGraphicsExtractor.pose(), snapX - 0.5F, 0, snapX + 0.5F, MC.getWindow().getHeight(), 0xFF0000FF, guiGraphicsExtractor.scissorStack.peek())
+                                                new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), guiGraphicsExtractor.pose(), snapX - 0.5F, 0, snapX + 0.5F, MC.getWindow().getHeight(), 0xFF0000FF, guiGraphicsExtractor.scissorStack.peek())
                                         );
                                     }
                                     horizontalSnap = thisSnap;
@@ -450,7 +452,7 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                                 if (verticalSnap == null || thisSnap.getWidth() < verticalSnap.getWidth()) {
                                     if (Feature.DEVELOPER_MODE.isEnabled() && guiGraphicsExtractor != null) {
                                         guiGraphicsExtractor.guiRenderState.addGuiElement(
-                                                new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), guiGraphicsExtractor.pose(), 0, snapY - 0.5F, MC.getWindow().getWidth(), snapY + 0.5F, 0xFF0000FF, guiGraphicsExtractor.scissorStack.peek())
+                                                new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), guiGraphicsExtractor.pose(), 0, snapY - 0.5F, MC.getWindow().getWidth(), snapY + 0.5F, 0xFF0000FF, guiGraphicsExtractor.scissorStack.peek())
                                         );
                                     }
                                     verticalSnap = thisSnap;
@@ -536,7 +538,7 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                 draggedFeature.getFeatureData().getBarSizes().setRight(scaleY);
 
                 if (this.guiGraphicsExtractor != null) {
-                    buttonLocation.extractWidgetRenderState(guiGraphicsExtractor, mouseX, mouseY, 0);
+                    buttonLocation.extractWidgetRenderState(guiGraphicsExtractor);
                 }
 
             } else if (editMode == EditMode.RESCALE_FEATURES) {
@@ -567,7 +569,7 @@ public class LocationEditGui extends SkyblockAddonsScreen {
                 if (Math.abs(newScale - oldScale) > 0.01F) {
                     draggedFeature.setGuiScale(newScale);
                     if (this.guiGraphicsExtractor != null) {
-                        buttonLocation.extractWidgetRenderState(guiGraphicsExtractor, mouseX, mouseY, 0);
+                        buttonLocation.extractWidgetRenderState(guiGraphicsExtractor);
                     }
                 }
             }
@@ -698,7 +700,8 @@ public class LocationEditGui extends SkyblockAddonsScreen {
 
             // mouseX/Y for devs. parameters contains half of current position of mouseX/Y
             if (Feature.DEVELOPER_MODE.isEnabled()) {
-                String mouse = "mouseX: %.0f, mouseY: %.0f".formatted(MC.mouseHandler.xpos(), MC.mouseHandler.ypos());
+                String mouse = "mouseX: %.0f, mouseY: %.0f"
+                        .formatted(MC.mouseHandler.getScaledXPos(window), MC.mouseHandler.getScaledYPos(window));
                 DrawUtils.drawText(
                         graphics,
                         Component.literal(mouse),

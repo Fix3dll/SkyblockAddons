@@ -63,19 +63,17 @@ import com.fix3dll.skyblockaddons.utils.TextUtils;
 import com.fix3dll.skyblockaddons.utils.Utils;
 import com.mojang.authlib.GameProfile;
 import com.mojang.math.Axis;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import lombok.Getter;
 import lombok.Setter;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.player.RemotePlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -211,7 +209,7 @@ public class RenderListener {
     /**
      * Render overlays and warnings for clients.
      */
-    public void onRenderHud(GuiGraphicsExtractor graphics, DeltaTracker renderTickCounter) {
+    public void onRenderHud(GuiGraphicsExtractor graphics) {
         if (main.getUtils().isOnSkyblock()) {
             renderOverlays(graphics);
             renderWarnings(graphics);
@@ -535,20 +533,20 @@ public class RenderListener {
         } else { // A little darker for contrast...
             color = ARGB.color(230 , skyblockColor.getColor());
         }
-        RenderPipeline renderPipeline;
+        GuiPipeline guiPipeline;
         // If chroma, draw the empty bar much darker than the filled bar
         if (skyblockColor.drawMulticolorUsingShader()) {
             color = ARGB.colorFromFloat(1F, 0.5F, 0.5F, 0.5F);
-            renderPipeline = DrawUtils.CHROMA_TEXT;
+            guiPipeline = DrawUtils.CHROMA_TEXT;
         } else {
-            renderPipeline = RenderPipelines.GUI_TEXTURED;
+            guiPipeline = GuiPipeline.TEXTURED;
         }
 
         // Empty bar first
         int emptyBarColor = color;
         final TextureSetup textureSetup = textureSetup(BARS);
         graphics.guiRenderState.addGuiElement(
-                new BlitAbsoluteRenderState(renderPipeline, textureSetup(BARS), graphics.pose(), x, y, 1, 1, barWidth, barHeight, 80, 50, emptyBarColor, graphics.scissorStack.peek())
+                new BlitAbsoluteRenderState(guiPipeline, textureSetup(BARS), graphics.pose(), x, y, 1, 1, barWidth, barHeight, 80, 50, emptyBarColor, graphics.scissorStack.peek())
         );
 
         if (skyblockColor.drawMulticolorUsingShader()) {
@@ -558,14 +556,14 @@ public class RenderListener {
         // Filled bar next
         if (fill != 0) {
             graphics.guiRenderState.addGuiElement(
-                    new BlitAbsoluteRenderState(renderPipeline, textureSetup, graphics.pose(), x, y, 1, 7, barFill, barHeight, 80, 50, color, graphics.scissorStack.peek())
+                    new BlitAbsoluteRenderState(guiPipeline, textureSetup, graphics.pose(), x, y, 1, 7, barFill, barHeight, 80, 50, color, graphics.scissorStack.peek())
             );
         }
 
         // Overlay absorption health if needed
         if (hasAbsorption) {
             graphics.guiRenderState.addGuiElement(
-                    new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup, graphics.pose(), x + barFill, y, 1 + barFill, 7, barWidth - barFill, barHeight, 80, 50, ColorCode.GOLD.getColor(), graphics.scissorStack.peek())
+                    new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup, graphics.pose(), x + barFill, y, 1 + barFill, 7, barWidth - barFill, barHeight, 80, 50, ColorCode.GOLD.getColor(), graphics.scissorStack.peek())
             );
         }
 
@@ -583,12 +581,12 @@ public class RenderListener {
             // End texture at x <= barWidth and 4 <= startTexX + endTexX (total width of overlay texture). Cut off for large fill values.
             float endTexX = Math.min(2 * oneSide - startTexX, barWidth - barFill + oneSide);
             graphics.guiRenderState.addGuiElement(
-                    new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup, graphics.pose(), x + startX, y, 1 + startTexX, 24, endTexX, barHeight, 80, 50, ColorCode.WHITE.getColor(), graphics.scissorStack.peek())
+                    new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup, graphics.pose(), x + startX, y, 1 + startTexX, 24, endTexX, barHeight, 80, 50, ColorCode.WHITE.getColor(), graphics.scissorStack.peek())
             );
         }
         // Overlay uncolored bar display next (texture packs can use this to overlay their own static bar colors)
         graphics.guiRenderState.addGuiElement(
-                new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup, graphics.pose(), x, y, 1, 13, barWidth, barHeight, 80, 50, ColorCode.WHITE.getColor(), graphics.scissorStack.peek())
+                new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup, graphics.pose(), x, y, 1, 13, barWidth, barHeight, 80, 50, ColorCode.WHITE.getColor(), graphics.scissorStack.peek())
         );
     }
 
@@ -704,7 +702,7 @@ public class RenderListener {
                         ? 0
                         : 9;
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup, graphics.pose(), x + tickers * 11, y, uOffset, 0, 9, 9, 18, 9, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup, graphics.pose(), x + tickers * 11, y, uOffset, 0, 9, 9, 18, 9, -1, graphics.scissorStack.peek())
                 );
             }
         }
@@ -1209,40 +1207,40 @@ public class RenderListener {
         switch (feature) {
             case DARK_AUCTION_TIMER -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(SIRIUS_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(SIRIUS_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case FARM_EVENT_TIMER -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(FARM_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(FARM_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case ZEALOT_COUNTER -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(ENDERMAN_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(ENDERMAN_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case SHOW_TOTAL_ZEALOT_COUNT -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(ENDERMAN_GROUP_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(ENDERMAN_GROUP_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case SHOW_SUMMONING_EYE_COUNT -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(SUMMONING_EYE_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(SUMMONING_EYE_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
             case SHOW_AVERAGE_ZEALOTS_PER_EYE -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(ZEALOTS_PER_EYE_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(ZEALOTS_PER_EYE_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(SLASH_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, color, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(SLASH_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, color, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
@@ -1260,14 +1258,14 @@ public class RenderListener {
             }
             case ENDSTONE_PROTECTOR_DISPLAY -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(IRON_GOLEM_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(IRON_GOLEM_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
 
                 x += 16 + 2 + MC.font.width(renderComponent) + 2;
 
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(ENDERMAN_GROUP_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(ENDERMAN_GROUP_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
 
                 String formattedCount = TextUtils.formatNumber(EndstoneProtectorManager.getZealotCount());
@@ -1303,7 +1301,7 @@ public class RenderListener {
             }
             case DUNGEON_DEATH_COUNTER -> {
                 graphics.guiRenderState.addGuiElement(
-                        new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(MORT_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                        new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(MORT_ICON), graphics.pose(), x, y, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
                 );
                 DrawUtils.drawText(graphics, renderComponent, x + 18, y + 4, color);
             }
@@ -1499,7 +1497,7 @@ public class RenderListener {
                     Matrix3x2fStack pose = graphics.pose();
                     pose.scale(SCALE_RATIO);
                     graphics.guiRenderState.addGuiElement(
-                            new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(DEFENCE_VANILLA), pose, (x / SCALE_RATIO) + padX, (y / SCALE_RATIO) - padY, 0, 0, 9, 9, 9, 9, -1, graphics.scissorStack.peek())
+                            new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(DEFENCE_VANILLA), pose, (x / SCALE_RATIO) + padX, (y / SCALE_RATIO) - padY, 0, 0, 9, 9, 9, 9, -1, graphics.scissorStack.peek())
                     );
                     pose.scale(1.0F / SCALE_RATIO);
                 }
@@ -1642,7 +1640,7 @@ public class RenderListener {
             currentY = y + row * 18;
 
             graphics.guiRenderState.addGuiElement(
-                    new BlitAbsoluteRenderState(RenderPipelines.GUI_TEXTURED, textureSetup(essenceType.getIdentifier()), graphics.pose(), currentX, currentY, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
+                    new BlitAbsoluteRenderState(GuiPipeline.TEXTURED, textureSetup(essenceType.getIdentifier()), graphics.pose(), currentX, currentY, 0, 0, 16, 16, 16, 16, -1, graphics.scissorStack.peek())
             );
 
             Component formattedValue = Component.literal(TextUtils.formatNumber(value));
@@ -2427,7 +2425,7 @@ public class RenderListener {
         if (entity instanceof ArmorStand armorStand && !isUnarmored(armorStand)) {
             drawDeployableArmorStand(graphics, armorStand, x, y, scale);
         } else {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, deployable.getIdentifier(), (int) x, (int) y, 0, 0, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE);
+            graphics.blit(GuiPipeline.TEXTURED, deployable.getIdentifier(), (int) x, (int) y, 0, 0, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE);
         }
 
         float halfTextWidth = maxTextWidth / 2F;
@@ -2530,7 +2528,7 @@ public class RenderListener {
         if (entity instanceof ArmorStand armorStand && !isUnarmored(armorStand)) {
             drawDeployableArmorStand(graphics, armorStand, x, y, scale);
         } else {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, deployable.getIdentifier(), (int) x, (int) y, 0, 0, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE);
+            graphics.blit(GuiPipeline.TEXTURED, deployable.getIdentifier(), (int) x, (int) y, 0, 0, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE, DEPLOYABLE_GUI_SIZE);
         }
 
         Component secondsComponent = Component.literal(seconds + "s").withColor(ColorCode.YELLOW.getColor());
@@ -2723,8 +2721,8 @@ public class RenderListener {
     }
 
     public static TextureSetup textureSetup(Identifier location) {
-        AbstractTexture gpuTextureView = MC.getTextureManager().getTexture(location);
-        return TextureSetup.singleTexture(gpuTextureView.getTextureView(), gpuTextureView.getSampler());
+        TextureHandle gpuTextureView = MC.getTextureManager().getTexture(location);
+        return TextureSetup.singleTexture(gpuTextureView.textureView(), gpuTextureView.sampler());
     }
 
     private enum DamageDisplayItem {

@@ -163,10 +163,10 @@ public class ColorSelectionGui extends SkyblockAddonsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         // Draw background and default UI components
         drawGradientBackground(graphics, 128, 192);
-        drawDefaultTitleText(graphics, mouseX, mouseY, partialTick, this, 255);
+        drawDefaultTitleText(graphics, this, 255);
 
         int defaultBlue = ColorUtils.getDefaultBlue(255);
         boolean isChromaVal = this.isChroma.get();
@@ -189,14 +189,17 @@ public class ColorSelectionGui extends SkyblockAddonsScreen {
         } else {
             // Render Hex field and its label
             drawScaledString(graphics, this, Translations.getMessage("messages.setHexColor"), 200, defaultBlue, 1.5F, 75);
-            hexColorField.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            hexColorField.extractRenderState(graphics);
+
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
 
             // Check hover state for proper text field focusing
             hexColorFieldHovered = mouseX >= hexColorField.getX() && mouseX < hexColorField.getX() + hexColorField.getWidth()
                     && mouseY >= hexColorField.getY() && mouseY < hexColorField.getY() + hexColorField.getHeight();
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     /**

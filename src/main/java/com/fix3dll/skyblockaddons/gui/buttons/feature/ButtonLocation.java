@@ -5,9 +5,9 @@ import com.fix3dll.skyblockaddons.core.feature.Feature;
 import com.fix3dll.skyblockaddons.core.render.state.FillAbsoluteRenderState;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
@@ -34,7 +34,7 @@ public class ButtonLocation extends ButtonFeature {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         // If the feature is disabled, don't draw in the "Edit GUI Location" section
         if (feature.isDisabled()) {
             return;
@@ -70,7 +70,7 @@ public class ButtonLocation extends ButtonFeature {
         int boxAlpha = this.isHovered ? 120 : 70;
         int boxColor = ColorCode.GRAY.getColor(boxAlpha);
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), boxXOne, boxYOne, boxXTwo, boxYTwo, boxColor, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), boxXOne, boxYOne, boxXTwo, boxYTwo, boxColor, graphics.scissorStack.peek())
         );
     }
 

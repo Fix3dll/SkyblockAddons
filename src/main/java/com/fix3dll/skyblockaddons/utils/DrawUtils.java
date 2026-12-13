@@ -11,6 +11,7 @@ import com.fix3dll.skyblockaddons.core.render.state.SbaTextRenderState;
 import com.fix3dll.skyblockaddons.mixin.extensions.StyleExtension;
 import com.fix3dll.skyblockaddons.mixin.hooks.FontHook;
 import com.fix3dll.skyblockaddons.utils.EnumUtils.ChromaMode;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,13 +19,14 @@ import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.UniformType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.network.chat.Component;
@@ -42,7 +44,7 @@ import java.util.function.Function;
 
 public class DrawUtils {
 
-    public static final RenderPipeline CHROMA_STANDARD = RenderPipelines.register(
+    public static final GuiPipeline CHROMA_STANDARD = GuiPipeline.of(() ->
             RenderPipeline.builder()
                     .withBindGroupLayout(BindGroupLayout.builder()
                             .withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
@@ -57,7 +59,7 @@ public class DrawUtils {
                     .withFragmentShader(SkyblockAddons.identifier("chroma_standard"))
                     .build()
     );
-    public static final RenderPipeline CHROMA_TEXT = RenderPipelines.register(
+    public static final GuiPipeline CHROMA_TEXT = GuiPipeline.of(() ->
             RenderPipeline.builder()
                     .withBindGroupLayout(BindGroupLayout.builder()
                             .withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
@@ -75,9 +77,10 @@ public class DrawUtils {
     );
     private static final Function<Identifier, RenderType> CHROMA_TEXTURED = Util.memoize(
             texture -> {
-                RenderSetup state = RenderSetup.builder(CHROMA_TEXT)
+                RenderSetup state = RenderSetup.builder(stage -> stage == null
+                                ? CHROMA_TEXT.pipeline()
+                                : RenderPipelines.text(new RenderPipelines.TextParameters(TextRenderPipelineVariant.WORLD, stage)))
                         .withTexture("Sampler0", texture)
-                        .setOitPipelines(RenderPipelines.OIT_TEXT)
                         .createRenderSetup();
                 return RenderType.create("sba_chroma_textured", state);
             }
@@ -91,9 +94,8 @@ public class DrawUtils {
     public static void drawRoundedRect(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int radius, int color) {
         radius = Math.min(radius, Math.min(width, height) / 2);
 
-        // RenderPipelines.GUI expects QUADS
         graphics.guiRenderState.addGuiElement(new RoundedRectRenderState(
-                RenderPipelines.GUI, // Standard 2D solid color quad pipeline
+                GuiPipeline.DEFAULT, // Standard 2D solid color quad pipeline
                 TextureSetup.noTexture(),
                 graphics.pose(),
                 x, y, width, height, radius, color,
@@ -109,7 +111,7 @@ public class DrawUtils {
                 graphics.fill(CHROMA_STANDARD, left, top, right, bottom, color);
             } else {
                 graphics.guiRenderState.addGuiElement(
-                        new ButtonColorBoxRenderState(RenderPipelines.GUI, TextureSetup.noTexture(), graphics.pose(), left, top, right, bottom, ARGB.alpha(color), graphics.scissorStack.peek())
+                        new ButtonColorBoxRenderState(GuiPipeline.DEFAULT, TextureSetup.noTexture(), graphics.pose(), left, top, right, bottom, ARGB.alpha(color), graphics.scissorStack.peek())
                 );
             }
         } else {
@@ -160,18 +162,18 @@ public class DrawUtils {
         }
     }
 
-    public static void renderOutlineAbsolute(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, TextureSetup textureSetup, float x, float y, float width, float height, int thickness, int color) {
+    public static void renderOutlineAbsolute(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, TextureSetup textureSetup, float x, float y, float width, float height, int thickness, int color) {
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(renderPipeline, textureSetup, graphics.pose(), x - thickness, y, x, y + height, color, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(guiPipeline, textureSetup, graphics.pose(), x - thickness, y, x, y + height, color, graphics.scissorStack.peek())
         );
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(renderPipeline, textureSetup, graphics.pose(), x - thickness, y - thickness, x + width + thickness, y, color, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(guiPipeline, textureSetup, graphics.pose(), x - thickness, y - thickness, x + width + thickness, y, color, graphics.scissorStack.peek())
         );
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(renderPipeline, textureSetup, graphics.pose(), x + width, y, x + width + thickness, y + height, color, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(guiPipeline, textureSetup, graphics.pose(), x + width, y, x + width + thickness, y + height, color, graphics.scissorStack.peek())
         );
         graphics.guiRenderState.addGuiElement(
-                new FillAbsoluteRenderState(renderPipeline, textureSetup, graphics.pose(), x - thickness, y + height, x - thickness + width + thickness * 2, y + height + thickness, color, graphics.scissorStack.peek())
+                new FillAbsoluteRenderState(guiPipeline, textureSetup, graphics.pose(), x - thickness, y + height, x - thickness + width + thickness * 2, y + height + thickness, color, graphics.scissorStack.peek())
         );
     }
 

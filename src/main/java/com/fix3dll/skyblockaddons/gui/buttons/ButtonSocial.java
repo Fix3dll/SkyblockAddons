@@ -4,8 +4,8 @@ import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import com.mojang.blaze3d.Blaze3D;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.jspecify.annotations.NonNull;
@@ -26,12 +26,12 @@ public class ButtonSocial extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         float alphaMultiplier = calculateAlphaMultiplier();
-        this.isHovered = isHovered(mouseX, mouseY);
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
         int color = ARGB.white(alphaMultiplier * (this.isHovered ? 1F : 0.7F));
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, social.getIdentifier(), getX(), getY(), 0, 0, width, height, width, height, color);
+        graphics.blit(GuiPipeline.TEXTURED, social.getIdentifier(), getX(), getY(), 0, 0, width, height, width, height, color);
     }
 
     @Override

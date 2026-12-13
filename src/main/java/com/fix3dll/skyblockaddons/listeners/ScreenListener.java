@@ -37,6 +37,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
@@ -133,8 +134,8 @@ public class ScreenListener {
         ScreenEvents.afterBackground(screen).register(this::onAfterRenderScreenBg);
     }
 
-    private void onAfterRenderScreenBg(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
-        DungeonProfitOverlay.render(screen, graphics, mouseX, mouseY, tickDelta);
+    private void onAfterRenderScreenBg(Screen screen, GuiGraphicsExtractor graphics) {
+        DungeonProfitOverlay.render(screen, graphics);
     }
 
     private void beforeKeyPress(Screen screen, KeyEvent event) {
@@ -145,7 +146,8 @@ public class ScreenListener {
         if (Feature.DEVELOPER_MODE.isEnabled() && event.key() == SkyblockKeyBinding.DEVELOPER_COPY_NBT.getKeyCode()) {
             // Copy Item NBT, check if the player is in an inventory.
             if (MC.gui.screen() instanceof AbstractContainerScreen<?> containerScreen) {
-                Slot currentSlot = containerScreen.hoveredSlot;
+                SlotWidget hoveredSlot = containerScreen.getHoveredSlot();
+                Slot currentSlot = hoveredSlot == null ? null : hoveredSlot.slot();
                 if (currentSlot != null && currentSlot.hasItem() && MC.level != null) {
                     DevUtils.setCopyMode(DevUtils.CopyMode.ITEM);
                     // TODO add to DevUtils

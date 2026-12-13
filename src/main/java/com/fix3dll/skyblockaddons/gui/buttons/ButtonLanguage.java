@@ -10,8 +10,8 @@ import com.fix3dll.skyblockaddons.utils.EnumUtils;
 import com.fix3dll.skyblockaddons.utils.data.DataUtils;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.apache.logging.log4j.Logger;
@@ -38,14 +38,14 @@ public class ButtonLanguage extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.isHovered = isHovered(mouseX, mouseY);
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        this.isHovered = isHovered(graphics.mouseX(), graphics.mouseY());
 
         DrawUtils.drawRoundedRect(graphics, getX(), getY(), width, height, 4, ARGB.color(230, 28, 29, 41));
 
         int color = ARGB.white(1F);
         try {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, language.getIdentifier(), getX() + width - 32, getY(), 0, 0, 30, 26, 30, 26, color);
+            graphics.blit(GuiPipeline.TEXTURED, language.getIdentifier(), getX() + width - 32, getY(), 0, 0, 30, 26, 30, 26, color);
         } catch (Exception ex) {
             if (!flagResourceExceptionTriggered) {
                 flagResourceExceptionTriggered = true;

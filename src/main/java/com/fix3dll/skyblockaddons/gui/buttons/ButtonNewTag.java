@@ -16,7 +16,7 @@ public class ButtonNewTag extends SkyblockAddonsButton {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(getX(), getY(), getX() + width, getY() + height, ColorCode.RED.getColor());
         graphics.text(MC.font, getMessage(), getX() + 4, getY() + 2, ColorCode.WHITE.getColor(), false);
     }

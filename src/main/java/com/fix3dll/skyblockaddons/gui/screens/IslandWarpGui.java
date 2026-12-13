@@ -92,7 +92,7 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         graphics.nextStratum();
         drawGradientBackground(graphics, 100, 144);
 
@@ -107,6 +107,8 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
 
         float totalWidth = TOTAL_WIDTH * ISLAND_SCALE;
         float totalHeight = TOTAL_HEIGHT * ISLAND_SCALE;
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         SHIFT_LEFT = (WINDOW.getWidth() / 2F - totalWidth / 2F) / ISLAND_SCALE;
         SHIFT_TOP = (WINDOW.getHeight() / 2F - totalHeight / 2F) / ISLAND_SCALE;
@@ -129,7 +131,7 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
         }
 
         for (Renderable renderable : this.renderables) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(graphics);
         }
 
         int x = Math.round(WINDOW.getWidth() / ISLAND_SCALE - SHIFT_LEFT - 500);
