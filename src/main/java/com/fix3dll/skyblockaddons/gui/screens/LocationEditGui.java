@@ -698,7 +698,8 @@ public class LocationEditGui extends SkyblockAddonsScreen {
 
             // mouseX/Y for devs. parameters contains half of current position of mouseX/Y
             if (Feature.DEVELOPER_MODE.isEnabled()) {
-                String mouse = "mouseX: %.0f, mouseY: %.0f".formatted(MC.mouseHandler.xpos(), MC.mouseHandler.ypos());
+                String mouse = "mouseX: %.0f, mouseY: %.0f"
+                        .formatted(MC.mouseHandler.getScaledXPos(window), MC.mouseHandler.getScaledYPos(window));
                 DrawUtils.drawText(
                         graphics,
                         Component.literal(mouse),
