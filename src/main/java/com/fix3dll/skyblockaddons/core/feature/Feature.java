@@ -88,7 +88,6 @@ public enum Feature {
     ZEALOT_COUNTER_EXPLOSIVE_BOW_SUPPORT(94, "settings.zealotCounterExplosiveBow", null),
     DISABLE_ENDERMAN_TELEPORTATION_EFFECT(95, "settings.disableEndermanTeleportation", null),
     CHANGE_ZEALOT_COLOR(96, "settings.changeZealotColor", new FeatureGuiData(ColorCode.LIGHT_PURPLE)),
-    HIDE_SVEN_PUP_NAMETAGS(97, "settings.hideSvenPupNametags", null),
     // Release v1.5
     DUNGEONS_MAP_DISPLAY(99, "settings.dungeonMapDisplay", new FeatureGuiData(DrawType.DUNGEONS_MAP, ColorCode.BLACK)),
     MAKE_DROPPED_ITEMS_GLOW(102, "settings.glowingDroppedItems", null),

@@ -99,10 +99,6 @@ public class EntityRendererHook {
                         }
                     }
                 }
-
-                if (Feature.HIDE_SVEN_PUP_NAMETAGS.isEnabled() && entityIn instanceof ArmorStand) {
-                    return !customNameComponent.getString().contains("Sven Pup");
-                }
             }
         }
         return true;

@@ -4,8 +4,7 @@
     "Crypts",
     "Coal Mine",
     "Lapis Quarry",
-    "Diamond Reserve",
-    "Obsidian Sanctuary"
+    "Diamond Reserve"
   ],
   "TARANTULA_BROODFATHER": [
     "Spider Mound",
@@ -16,7 +15,9 @@
   "SVEN_PACKMASTER": [
     "Ruins",
     "Howling Cave",
-    "Spirit Cave"
+    "Spirit Cave",
+    "Soul Cave",
+    "Restless Cave"
   ],
   "VOIDGLOOM_SERAPH": [
     "The End",

@@ -61,10 +61,20 @@ public enum SlayerDrop {
     HAMSTER_WHEEL(Blocks.OAK_TRAPDOOR.asItem(), "Hamster Wheel", "HAMSTER_WHEEL", SkyblockRarity.RARE, true),
     SPIRIT_RUNE("SPIRIT_RUNE", "SPIRIT", SkyblockRarity.RARE),
     CRITICAL_SIX(SkyblockRarity.RARE, "critical", 6),
+    BUTCHER_SIX(SkyblockRarity.RARE, "butcher", 6),
     FURBALL("FURBALL", SkyblockRarity.RARE),
     RED_CLAW_EGG(Items.MOOSHROOM_SPAWN_EGG, "Red Claw Egg", "RED_CLAW_EGG", SkyblockRarity.EPIC),
+    SLAYENT_RING("SLAYENT_RING", SkyblockRarity.EPIC),
     COUTURE_RUNE("COUTURE_RUNE", "COUTURE", SkyblockRarity.LEGENDARY),
     OVERFLUX_CAPACITOR(Items.QUARTZ, "Overflux Capacitor", "OVERFLUX_CAPACITOR", SkyblockRarity.EPIC),
+    BOWL_OF_FRESH_AIR("BOWL_OF_FRESH_AIR", SkyblockRarity.EPIC),
+    GOLDEN_TOOTH("GOLDEN_TOOTH", SkyblockRarity.RARE),
+    PACKMASTER_SHARD("PACKMASTER_SHARD", "fragment_extract", "L51",  SkyblockRarity.LEGENDARY),
+    EVER_REGENERATING_HEART("EVER_REGENERATING_HEART", SkyblockRarity.LEGENDARY),
+    NATURE_SPIRIT("NATURE_SPIRIT", SkyblockRarity.LEGENDARY),
+    POINTY_EYE("POINTY_EYE", SkyblockRarity.LEGENDARY),
+    SOUL_OF_THE_OMEGA("SOUL_OF_THE_OMEGA", SkyblockRarity.LEGENDARY),
+    PLASMA_NUCLEUS(Items.DYE.purple(), "Plasma Nucleus", "PLASMA_NUCLEUS", SkyblockRarity.LEGENDARY),
     GRIZZLY_BAIT(Items.SALMON, "Grizzly Salmon", "GRIZZLY_BAIT", SkyblockRarity.RARE),
     DYE_CELESTE("DYE_CELESTE",  SkyblockRarity.LEGENDARY),
 
@@ -263,10 +273,20 @@ public enum SlayerDrop {
         internalItemTranslations.put(HAMSTER_WHEEL, Component.literal("Hamster Wheel"));
         internalItemTranslations.put(SPIRIT_RUNE, Component.literal("◆ Spirit Rune"));
         internalItemTranslations.put(CRITICAL_SIX, Component.literal("Critical 6"));
+        internalItemTranslations.put(BUTCHER_SIX, Component.literal("Butcher 6"));
         internalItemTranslations.put(FURBALL, Component.literal("Furball"));
         internalItemTranslations.put(RED_CLAW_EGG, Component.literal("Red Claw Egg"));
+        internalItemTranslations.put(SLAYENT_RING, Component.literal("Slayen't Ring"));
         internalItemTranslations.put(COUTURE_RUNE, Component.literal("◆ Couture Rune"));
         internalItemTranslations.put(OVERFLUX_CAPACITOR, Component.literal("Overflux Capacitor"));
+        internalItemTranslations.put(BOWL_OF_FRESH_AIR, Component.literal("Bowl of Fresh Air"));
+        internalItemTranslations.put(GOLDEN_TOOTH, Component.literal("Golden Tooth"));
+        internalItemTranslations.put(PACKMASTER_SHARD, Component.literal("Packmaster Shard"));
+        internalItemTranslations.put(EVER_REGENERATING_HEART, Component.literal("Ever Regenerating Heart"));
+        internalItemTranslations.put(NATURE_SPIRIT, Component.literal("Nature Spirit"));
+        internalItemTranslations.put(POINTY_EYE, Component.literal("Pointy Eye"));
+        internalItemTranslations.put(SOUL_OF_THE_OMEGA, Component.literal("Soul of the Omega"));
+        internalItemTranslations.put(PLASMA_NUCLEUS, Component.literal("Plasma Nucleus"));
         internalItemTranslations.put(GRIZZLY_BAIT, Component.literal("Grizzly Salmon"));
         internalItemTranslations.put(DYE_CELESTE, Component.literal("Celeste Dye"));
 

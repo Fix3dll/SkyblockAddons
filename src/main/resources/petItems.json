@@ -104,7 +104,7 @@
     "rarity": "RARE"
   },
   "DWARF_TURTLE_SHELMET": {
-    "displayName": "§9Dwarf Turtle Shelmet",
+    "displayName": "§5Dwarf Turtle Shelmet",
     "material": "skull_item",
     "rarity": "EPIC",
     "resolvableProfile": {
@@ -171,7 +171,6 @@
   },
   "GRANDMAS_KNITTING_NEEDLE": {
     "displayName": "§9Grandma's Knitting Needle",
-    "enchanted": true,
     "material": "stick",
     "rarity": "RARE"
   },
@@ -303,31 +302,31 @@
     }
   },
   "PET_ITEM_COMBAT_SKILL_BOOST_COMMON": {
-    "displayName": "§fCombat Exp Boost",
+    "displayName": "§fCommon Combat Growth Boost",
     "enchanted": true,
     "material": "iron_sword",
     "rarity": "COMMON"
   },
   "PET_ITEM_COMBAT_SKILL_BOOST_EPIC": {
-    "displayName": "§5Combat Exp Boost",
+    "displayName": "§5Epic Combat Growth Boost",
     "enchanted": true,
     "material": "iron_sword",
     "rarity": "EPIC"
   },
   "PET_ITEM_COMBAT_SKILL_BOOST_LEGENDARY": {
-    "displayName": "§6Combat Exp Boost",
+    "displayName": "§6Legendary Combat Growth Boost",
     "enchanted": true,
     "material": "iron_sword",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_COMBAT_SKILL_BOOST_RARE": {
-    "displayName": "§9Combat Exp Boost",
+    "displayName": "§9Rare Combat Growth Boost",
     "enchanted": true,
     "material": "iron_sword",
     "rarity": "RARE"
   },
   "PET_ITEM_COMBAT_SKILL_BOOST_UNCOMMON": {
-    "displayName": "§aCombat Exp Boost",
+    "displayName": "§aUncommon Combat Growth Boost",
     "enchanted": true,
     "material": "iron_sword",
     "rarity": "UNCOMMON"
@@ -339,127 +338,127 @@
     "rarity": "EPIC"
   },
   "PET_ITEM_FARMING_SKILL_BOOST_COMMON": {
-    "displayName": "§fFarming Exp Boost",
+    "displayName": "§fCommon Farming Growth Boost",
     "enchanted": true,
     "material": "iron_hoe",
     "rarity": "COMMON"
   },
   "PET_ITEM_FARMING_SKILL_BOOST_EPIC": {
-    "displayName": "§5Farming Exp Boost",
+    "displayName": "§5Epic Farming Growth Boost",
     "enchanted": true,
     "material": "iron_hoe",
     "rarity": "EPIC"
   },
   "PET_ITEM_FARMING_SKILL_BOOST_LEGENDARY": {
-    "displayName": "§6Farming Exp Boost",
+    "displayName": "§6Legendary Farming Growth Boost",
     "enchanted": true,
     "material": "iron_hoe",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_FARMING_SKILL_BOOST_RARE": {
-    "displayName": "§9Farming Exp Boost",
+    "displayName": "§9Rare Farming Growth Boost",
     "enchanted": true,
     "material": "iron_hoe",
     "rarity": "RARE"
   },
   "PET_ITEM_FARMING_SKILL_BOOST_UNCOMMON": {
-    "displayName": "§aFarming Exp Boost",
+    "displayName": "§aUncommon Farming Growth Boost",
     "enchanted": true,
     "material": "iron_hoe",
     "rarity": "UNCOMMON"
   },
   "PET_ITEM_FISHING_SKILL_BOOST_COMMON": {
-    "displayName": "§fFishing Exp Boost",
+    "displayName": "§fCommon Fishing Growth Boost",
     "enchanted": true,
-    "material": "cod",
+    "material": "fishing_rod",
     "rarity": "COMMON"
   },
   "PET_ITEM_FISHING_SKILL_BOOST_EPIC": {
-    "displayName": "§5Fishing Exp Boost",
+    "displayName": "§5Epic Fishing Growth Boost",
     "enchanted": true,
-    "material": "cod",
+    "material": "fishing_rod",
     "rarity": "EPIC"
   },
   "PET_ITEM_FISHING_SKILL_BOOST_LEGENDARY": {
-    "displayName": "§6Fishing Exp Boost",
+    "displayName": "§6Legendary Fishing Growth Boost",
     "enchanted": true,
-    "material": "cod",
+    "material": "fishing_rod",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_FISHING_SKILL_BOOST_RARE": {
-    "displayName": "§9Fishing Exp Boost",
+    "displayName": "§9Rare Fishing Growth Boost",
     "enchanted": true,
-    "material": "cod",
+    "material": "fishing_rod",
     "rarity": "RARE"
   },
   "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON": {
-    "displayName": "§aFishing Exp Boost",
+    "displayName": "§aUncommon Fishing Growth Boost",
     "enchanted": true,
-    "material": "cod",
+    "material": "fishing_rod",
     "rarity": "UNCOMMON"
   },
   "PET_ITEM_FLYING_PIG": {
-    "displayName": "§aFlying Pig",
+    "displayName": "§9Flying Pig",
     "enchanted": true,
     "material": "feather",
-    "rarity": "UNCOMMON"
+    "rarity": "RARE"
   },
   "PET_ITEM_FORAGING_SKILL_BOOST_COMMON": {
-    "displayName": "§fForaging Exp Boost",
+    "displayName": "§fCommon Foraging Growth Boost",
     "enchanted": true,
     "material": "iron_axe",
     "rarity": "COMMON"
   },
   "PET_ITEM_FORAGING_SKILL_BOOST_EPIC": {
-    "displayName": "§5Foraging Exp Boost",
+    "displayName": "§5Epic Foraging Growth Boost",
     "enchanted": true,
     "material": "iron_axe",
     "rarity": "EPIC"
   },
   "PET_ITEM_FORAGING_SKILL_BOOST_LEGENDARY": {
-    "displayName": "§6Foraging Exp Boost",
+    "displayName": "§6Legendary Foraging Growth Boost",
     "enchanted": true,
     "material": "iron_axe",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_FORAGING_SKILL_BOOST_RARE": {
-    "displayName": "§9Foraging Exp Boost",
+    "displayName": "§9Rare Foraging Growth Boost",
     "enchanted": true,
     "material": "iron_axe",
     "rarity": "RARE"
   },
   "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON": {
-    "displayName": "§aForaging Exp Boost",
+    "displayName": "§aUncommon Foraging Growth Boost",
     "enchanted": true,
     "material": "iron_axe",
     "rarity": "UNCOMMON"
   },
   "PET_ITEM_HARDENED_SCALES_COMMON": {
-    "displayName": "§fHardened Scales",
+    "displayName": "§fDiamond Scales",
     "enchanted": true,
     "material": "prismarine_crystals",
     "rarity": "COMMON"
   },
   "PET_ITEM_HARDENED_SCALES_EPIC": {
-    "displayName": "§5Hardened Scales",
+    "displayName": "§5Diamond Scales",
     "enchanted": true,
     "material": "prismarine_crystals",
     "rarity": "EPIC"
   },
   "PET_ITEM_HARDENED_SCALES_LEGENDARY": {
-    "displayName": "§6Hardened Scales",
+    "displayName": "§6Diamond Scales",
     "enchanted": true,
     "material": "prismarine_crystals",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_HARDENED_SCALES_RARE": {
-    "displayName": "§9Hardened Scales",
+    "displayName": "§9Diamond Scales",
     "enchanted": true,
     "material": "prismarine_crystals",
     "rarity": "RARE"
   },
   "PET_ITEM_HARDENED_SCALES_UNCOMMON": {
-    "displayName": "§aHardened Scales",
+    "displayName": "§aDiamond Scales",
     "enchanted": true,
     "material": "prismarine_crystals",
     "rarity": "UNCOMMON"
@@ -501,31 +500,31 @@
     "rarity": "EPIC"
   },
   "PET_ITEM_MINING_SKILL_BOOST_COMMON": {
-    "displayName": "§fMining Exp Boost",
+    "displayName": "§fCommon Mining Growth Boost",
     "enchanted": true,
     "material": "iron_pickaxe",
     "rarity": "COMMON"
   },
   "PET_ITEM_MINING_SKILL_BOOST_EPIC": {
-    "displayName": "§5Mining Exp Boost",
+    "displayName": "§5Epic Mining Growth Boost",
     "enchanted": true,
     "material": "iron_pickaxe",
     "rarity": "EPIC"
   },
   "PET_ITEM_MINING_SKILL_BOOST_LEGENDARY": {
-    "displayName": "§6Mining Exp Boost",
+    "displayName": "§6Legendary Mining Growth Boost",
     "enchanted": true,
     "material": "iron_pickaxe",
     "rarity": "LEGENDARY"
   },
   "PET_ITEM_MINING_SKILL_BOOST_RARE": {
-    "displayName": "§9Mining Exp Boost",
+    "displayName": "§9Rare Mining Growth Boost",
     "enchanted": true,
     "material": "iron_pickaxe",
     "rarity": "RARE"
   },
   "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON": {
-    "displayName": "§aMining Exp Boost",
+    "displayName": "§aUncommon Mining Growth Boost",
     "enchanted": true,
     "material": "iron_pickaxe",
     "rarity": "UNCOMMON"
