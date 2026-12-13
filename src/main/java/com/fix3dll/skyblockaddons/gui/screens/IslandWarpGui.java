@@ -365,8 +365,8 @@ public class IslandWarpGui extends SkyblockAddonsScreen {
 
         GOLEMFORGE("golem", Translations.getMessage("warpMenu.spawn"), Island.GOLEMFORGE, 130, 265),
 
-        DEEP_CAVERNS("deep", Translations.getMessage("warpMenu.spawn"), Island.DEEP_CAVERNS, 90, 213),
-        CRYSTAL_NUCLEUS("nucleus", "Crystal Nucleus", Island.DEEP_CAVERNS, 150, 380),
+        DEEP_CAVERNS("deep", Translations.getMessage("warpMenu.spawn"), Island.DEEP_CAVERNS, 45, 230),
+        CRYSTAL_NUCLEUS("nucleus", "Crystal Nucleus", Island.DEEP_CAVERNS, 167, 380),
 
         THE_FORGE("forge", "", Island.THE_FORGE, 35, 90), // Exception
 
