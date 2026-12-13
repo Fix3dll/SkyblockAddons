@@ -428,9 +428,6 @@
     "anchorPoint": "BOTTOM_MIDDLE",
     "color": -43521
   },
-  "HIDE_SVEN_PUP_NAMETAGS": {
-    "value": false
-  },
   "DUNGEONS_MAP_DISPLAY": {
     "value": true,
     "anchorPoint": "TOP_LEFT",

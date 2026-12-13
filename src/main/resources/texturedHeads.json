@@ -6,22 +6,22 @@
   },
   "MINNOW_BAIT": {
     "itemModel": "hypixel_skyblock:item/fishing/bait/minnow_bait",
-    "customName": {"text":"Minnow Bait","color":"white","italic":false},
+    "customName": {"text":"Basic Bait","color":"white","italic":false},
     "skyblockId": "MINNOW_BAIT"
   },
   "FISH_BAIT": {
     "itemModel": "hypixel_skyblock:item/fishing/bait/fish_bait",
-    "customName": {"text":"Fish Bait","color":"white","italic":false},
+    "customName": {"text":"Fish Bait","color":"green","italic":false},
     "skyblockId": "FISH_BAIT"
   },
   "LIGHT_BAIT": {
-    "itemModel": "hypixel_skyblock:item/fishing/bait/light_bait",
-    "customName": {"text":"Light Bait","color":"white","italic":false},
+    "itemModel": "hypixel_skyblock:item/fishing/bait/legendary_bait",
+    "customName": {"text":"Legendary Bait","color":"gold","italic":false},
     "skyblockId": "LIGHT_BAIT"
   },
   "DARK_BAIT": {
-    "itemModel": "hypixel_skyblock:item/fishing/bait/dark_bait",
-    "customName": {"text":"Dark Bait","color":"white","italic":false},
+    "itemModel": "hypixel_skyblock:item/fishing/bait/epic_bait",
+    "customName": {"text":"Epic Bait","color":"dark_purple","italic":false},
     "skyblockId": "DARK_BAIT"
   },
   "SPOOKY_BAIT": {
@@ -51,7 +51,7 @@
   },
   "WHALE_BAIT": {
     "itemModel": "hypixel_skyblock:item/fishing/bait/whale_bait",
-    "customName": {"text":"Whale Bait","color":"blue","italic":false},
+    "customName": {"text":"Whale Bait","color":"light_purple","italic":false},
     "skyblockId": "WHALE_BAIT"
   },
   "SHARK_BAIT": {
@@ -98,6 +98,26 @@
     "itemModel": "hypixel_skyblock:item/island_relevant/foraging_2/wooden_bait",
     "customName": {"text":"Wooden Bait","color":"green","italic":false},
     "skyblockId": "WOODEN_BAIT"
+  },
+  "COMMON_BAIT": {
+    "itemModel": "hypixel_skyblock:item/fishing/bait/common_bait",
+    "customName": {"text":"Common Bait","color":"white","italic":false},
+    "skyblockId": "COMMON_BAIT"
+  },
+  "UNCOMMON_BAIT": {
+    "itemModel": "hypixel_skyblock:item/fishing/bait/uncommon_bait",
+    "customName": {"text":"Uncommon Bait","color":"green","italic":false},
+    "skyblockId": "UNCOMMON_BAIT"
+  },
+  "RARE_BAIT": {
+    "itemModel": "hypixel_skyblock:item/fishing/bait/rare_bait",
+    "customName": {"text":"Rare Bait","color":"blue","italic":false},
+    "skyblockId": "RARE_BAIT"
+  },
+  "MYTHIC_BAIT": {
+    "itemModel": "hypixel_skyblock:item/fishing/bait/mythic_bait",
+    "customName": {"text":"Mythic Bait","color":"light_purple","italic":false},
+    "skyblockId": "MYTHIC_BAIT"
   },
   "OBFUSCATED_FISH_1_BRONZE": {
     "itemModel": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_1_bronze",
@@ -171,18 +191,18 @@
     "skyblockId": "WILL_O_WISP"
   },
   "GREEN_CANDY": {
-    "profile": {"id":[-451343216,1363426894,-1522170727,-365624374],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MzA4ODM1NSwKICAicHJvZmlsZUlkIiA6ICIyMWNjMzkxZmNkMjc0NzY5OTg5Y2M3M2VjYWRiNTE3YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHT1NUTFk5NyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9lMzFjMGJkNzZhNjU1ZDVkOGZlYTViMDZkYWFmMWZiOGQ4MDYwYmYwODIzZWJiYzZlYjZmOTljOGVlNWEzNWFhIgogICAgfQogIH0KfQ==","signature":"jKGpwn560rPDCmeZcPjw/XYgo1k2Los5P/zK1Q78ozc74omVtuFsvUnzCK8L0iH6vyiXVFB6tivSYfUHaZ5L8crUu4ZdI9wAh0Qjc0uR3NoIu4hj2gBUaI9MUSJ+m9t5fkbzLuDdyl5+75dXPIYtCDTO6yjr7BzYwPCiooS+/m8RO1nWuEkzh/3GU/sdBaVJ9Nj2M92gaspVSXuW9b1MFJCPqfqUBZKTu3H2LcDdHeDqYRx3eXbA/r4IKBwZSPaV5uSI8mkFq981ULVhnaC/8GmtAUqzrFIE3NKdMZxSetVhLecxDuCD8zecAw4/2JGlF2IagbY/QtBQtOaSlPqvpBTzQZAxTrVBQKfkKhpl5q7R1bm9UXDNXoJYZwheUBzk0FvCl4YUmPPEs5/gGkKfPWPwg0bPkSN99y83tVxE2ThDOFoeBkyIWLlKd87P1m6D9iHSTeCvRq97C7fdMLNi4tN88ZxlZYAv+BIUGvCpk/pgD2ctOapRulL1J23rVjR5073CLF/Cxd3PW7tEbYZp8fg5qeEegLOfueVOQgVpMWKc5R7E603+QV6jlsRh79cOrvglqpt+sKPzZvSmoT2feNHf0SuY3QrjLi6h0LlLZET4WAKbSSy/128UHYYUblM0yjHstd2Y2MbRrJw+KaJuTNUyPBGUpVycLMYWUJtxsU4="}]},
+    "itemModel": "hypixel_skyblock:item/great_spook/green_candy",
     "customName": {"text":"Green Candy","color":"green","italic":false},
     "skyblockId": "GREEN_CANDY"
   },
   "PURPLE_CANDY": {
-    "profile": {"id":[1621477308,-1503971470,-2002810831,-734879804],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTYwMzQxNDc0NTAyNSwKICAicHJvZmlsZUlkIiA6ICIyYzEwNjRmY2Q5MTc0MjgyODRlM2JmN2ZhYTdlM2UxYSIsCiAgInByb2ZpbGVOYW1lIiA6ICJOYWVtZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MTYxMWQ4NzRlODc0ZTMyMmExMTk5YjNiN2I5ZTkzNGJiYjBkYmVkNTg3ZWU4ZmNkNmNjYzFiMDdlMjgxNjUxIgogICAgfQogIH0KfQ==","signature":"VCa186lo9hWu30VLvYfBJGs+BnvkNYgdm7vTca8NfXHQEsvwtoLYIo51dHDv+rW0kfgq9veAmotS6WHF86wPPrDqAYxybuYD9djpycrBAAYXj30xeq9ci6hvA1VR5SS5CA/WQvkzbsKlR0YurLSBYra3I/uMSIGcFJkm7dX+2ZWhYGEQKXtN76bQYBCppXBrdvDQSW2S7zxf1vrqA6E82qemAVZuxoEBMw9WrmMuYhkpnTFC4gWXF5KN/b1Um2hdMB7cgR1+JyFQG6Y/pGOXUkf8WtIG5GDjxh2Y9RF7uL71JeyHlwTm3PO13DJ956eYaM4B5HvDjUSkZAI6nFKOt6HCtEsB+9cd4RWT+OWSk8R4lPLwJn4WwJ57bW4ngB3r1hi5fVKzH+VaoTdQayFQjfMx5SXX8/McE8tDtKSV7JtjNUOSsA9wT8DwuViS9e8oVW+xxWB+TtOBbAOp+hKNK6yR7FMBZyEzTVDx/rvWV09PiI4L8HWEghyIpDyqbx4wyhywhSP0exRWFXjRwg0BRcpLkeuDjVKl63jO3vIH4eR5MfuUWkij3Ko/lUk0ChkefDbiQI1v25fak4fSY0DW7msaAi9uYqgrM8X0dqLeVVWCimM29A+AT9WCRYW7gN6kCxM+EyKmRpwv17fMF0xP6JNEbfbAQN28HDP4p8rh6xs="}]},
-    "customName": {"text":"Purple Candy","color":"green","italic":false},
+    "itemModel": "hypixel_skyblock:item/great_spook/purple_candy",
+    "customName": {"text":"Purple Candy","color":"dark_purple","italic":false},
     "skyblockId": "PURPLE_CANDY"
   },
   "DUMMY_THUNDER_BOTTLE": {
     "profile": {"id":[-1820235596,-441697962,-1349301360,1740932949],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY0MTI0MzA5NzA3NSwKICAicHJvZmlsZUlkIiA6ICJmODJmNTQ1MDIzZDA0MTFkYmVlYzU4YWI4Y2JlMTNjNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZXNwb25kZW50cyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iN2NmNzkxZGU1OTdmYzAyM2U2NWU0YzZkZTI0OGU5ZGFiYjk2OGI4MjU5MDk5Y2M2NDFhZDMwYmJiZDVkM2ZiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"GZiVK6TOEpO5k+5XOJcDpXpFXV9iPQLu2haxi5ghwiFowDsCNSKuWXbTizYEbKaNp20fFnQk9SWNlKw8cyV3XXs8yrnFSXFqkHzQ51QEITST4FLuW4H6FuutknPLnsS1E/t2t8JKEc5E1rpcDAmT11ifKYnqdHMTeet34ujGLy5HYn/2arEyya4z+bCHHlPJCjr0i3oUfen3soka9RXfeHXYTyPY8tLQWmdpCGhwGExbGXHsp8k+HPNeI1i4KQu3VK2Al6OQ5S5JoeAY2nqV/T1vRlBDJHBBVv4Cfutx/AKCvrEWsaCoIude47ZJ1+kGq6ywMaHrpA8XQY0U5ohS3LWOrubOgmY9bOMHfa9NAh7tLV7BuuCv0cnHwcvxgnYR837JgBjoY0YB3iytF4LE6VjHGGNtRDNWAN8bjvazDebUI24XewBXrAFQ+d0guauKzQygrUe1C97xHGXDpq8b0gVwF04KRyj9JnAbL5HIimuSz2m7Hgx9EEcuiiu9fppOE0M/SHHsa0c27B9AIeX/0E/ULNpxvd+LSjDxuVM4r3aUUciD8SuVIVi7f1rBh0JI74K7USOG4O0ZHvw1ni01sD0owzSVNCuLxyQY/7VsrWNZ/4/B4iBBd5j5EFpHQLknjmm4nYCmYnDd3hgIu/8rIbN38u7yXJtZvfMRJKmC0g0="}]},
-    "customName": {"text":"Empty Thunder Bottle","color":"dark_purple","italic":false},
+    "customName": {"text":"Empty Thunder in a Bottle","color":"dark_purple","italic":false},
     "skyblockId": "THUNDER_IN_A_BOTTLE_EMPTY"
   },
   "CHEAP_COFFEE": {
@@ -210,7 +230,6 @@
   },
   "UNDEAD_CATALYST": {
     "itemModel": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst",
-    "profile": {"id":[-1342594288,-1244710757,-1095914142,1180324008],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MTk5OTUxMiwKICAicHJvZmlsZUlkIiA6ICIxNmQ4NjI4NzYzMWY0NDY2OGQ0NDM2ZTJlY2IwNTllNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZXphVG91cm5leSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NWI4NzE1MDZmNWEyOTUwMjY1Nzk2MzRlZTUxNzU1YjI5YWJlMjkwN2NiNDI0OGVhNWNjMzY0MDhmY2U2OTI4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"ELv5GSqrcmggATRAeczGnE6czmpsIDS7//oZ1jXAPA+bjPnnPGpHwE4v8Sh3VGY4GvjjQe/bU5lrBcsab/BLEguxbab+SjGPTVNCu+SCNloclu2oA/E1TKa4k/piUl882lFve+gMQDn29X3+9nuKzYwC6FsrdS9HtunvI2XicZ9KRP5g7rx1DUgR9Gn7xRr2reV3EmNPsj+jLNOb3Bp+LGkiMFu1zpAn4QZl6te2ZCIXITrWqHSbeIQlCrpi0+w5oxf8H1tv9euF82pekspC1mETiG+0KtBNgctJlnlzHsfznaNnwKX8Az6OH7mXhqGUweYaM/ehGCYhNDxV7UjS/y+PdgX0VHSuQ5gXHELJuZrL8QyDgXbzhe2tij4lw+IcNRBunzZi/Pky9yn1paZQ4+vyXI8FghQhYERCDItI3MpqqoOWAiRrTVdqYM6god3KZYPWFX+BldWpKgtk7SLhfBseuL7+Avp8cdfwHi/3hLqAZ8Re+Ao9MMxF79L719rAQeQzJb8K/I/IOnL/PnmV6fhhjVcyF5URwJg+Bqe3Tfrn6aYOtMOY4cmChCVpriiz/qkmCrPAtALOXOzslzooP1jIpYcKU+jDd9NtJeriGWdVXfAjYV6I6RZYmFDl1X0Ru9XoR1zU84plSccaJgNjzEEc0j8ybOnwRMuYPY0BBc8="}]},
     "customName": {"text":"Undead Catalyst","color":"blue","italic":false},
     "skyblockId": "UNDEAD_CATALYST"
   },
@@ -221,7 +240,6 @@
   },
   "REVENANT_CATALYST": {
     "itemModel": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst",
-    "profile": {"id":[-2077076580,760559131,-1295496554,51649182],"properties":[{"name":"textures","value":"eyJ0aW1lc3RhbXAiOjE1Nzg2ODE0NDkwMzMsInByb2ZpbGVJZCI6IjIyZmQ2N2IxN2U2NzQ1ZmI5MmU3NDc3MTIzNDMwNTE4IiwicHJvZmlsZU5hbWUiOiJyYWtldGVuYmVuIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iODhjZmFmYTVmMDNmOGFlZjA0MmExNDM3OTllOTY0MzQyZGY3NmI3YzFlYjQ2MWY2MThlMzk4Zjg0YTk5YTYzIn19fQ==","signature":"GyyGtzNddBn3Oqjv1mEIQagATkkQToDkSCr//Q7v+M+lPrlusRAyDjRaku1CWVBfVRgrW3l2GtK+m5dz6G4/hWL41KJl0jnlBiacuOd2oyhxttntGj5KWrAQuzcfBAoBz5EEhCzyLQUWzkC6eOKUSP5QBJleWweOnvxMFT4kQ1bGQddlB6N6tZQDTOjVGHVbZDB408R3bMBM2nb3+dmyG88rlvDQjlORrM8JsmZrMyxP7cQsZn/CyU7QhP0rbbrTuJpocVOQqMQAWxaGcJ3pF2F96tihcU4rSBbGZIphz5jT8Ek1UXc/LqZZJwJ7HEIjcoHFSQJ0DgyVnlgWfONiYY11jGVvyYG8fDZLzO5zPzjV/purP78gVLgs8ahgMN9/CRw4FUDk+/Tu4QfWvOYEH0v+sfWjoV0bXEkha3MP93YbIMNtHdpzobiUpY4UoAXIrbGJy0wvBkbsJWXjYzHxvhJCoemXfMHenShIMjrgJjcT1d0c+5qN7IUwQBxnjmc5eh58XoSC9VoVtHZhqT4qmvMbqULZuXXyL8DHt7SlctmcM7ukb/Rd6K3vWwfJ69cnEHJPc1Y4jtFDf7E7nYMl/yiaXGlkje/zFCX6SFBSuJ7owxIuYzysQ9aYupDuo6q2mhC2qpTuGGTVDV8emeAV0c7sjCDDFVFr6bBQIYHccRQ="}]},
     "customName": {"text":"Revenant Catalyst","color":"dark_purple","italic":false},
     "skyblockId": "REVENANT_CATALYST"
   },
@@ -267,13 +285,11 @@
   },
   "SPIDER_CATALYST": {
     "itemModel": "hypixel_skyblock:item/slayer/spider/spider_catalyst",
-    "profile": {"id":[-661884937,293944979,-1073873696,1665708127],"properties":[{"name":"textures","value":"eyJ0aW1lc3RhbXAiOjE1ODMxMjMyODkwNTMsInByb2ZpbGVJZCI6IjkxZjA0ZmU5MGYzNjQzYjU4ZjIwZTMzNzVmODZkMzllIiwicHJvZmlsZU5hbWUiOiJTdG9ybVN0b3JteSIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGNlYjBlZDhmYzIyNzJiM2QzZDgyMDY3NmQ1MmEzOGU3YjJlOGRhOGM2ODdhMjMzZTBkYWJhYTE2YzBlOTZkZiJ9fX0=","signature":"oollMD78XATV6uVBBo56uhUS7pv3Y2ZG4zK13NT50b3TNeMSLcGWAmj3tttvD9NhvMacIuRQOmqP5Sd1URqPj6st6enc8G4aUq3x7Dk2ni1sjdhTX/nCyYYinlDjpn2bj3rJHfEUZceVWfZIpE4nZJZtPKmrLBPx0668Yk18/be04LTVTshHAG037ddExN5AVS4+Ip8tDyxeIsKYj29i79cU1eNfqQLIZd0SSR531UgHBXPOGucK6W7u3LYPWUIGb75PMJIHkoI/ZpSYPiy54ulyTyx9/P/Tb7qEarElygrvl8wrNjVwVG37Vftf/wDZMrk0R75s3qY785sFILsj1paRf8M2CY9gtiZRwKMY3xuXJIYaMjfrzDi+TPRpAqyx5hie22ro6o/GV5QvByVfO2uQsGv4SZPxEenaNsajjehiMVLfHT7J7BAdI8UxDt+5N/QW8329XQfDA9KdKRL3Dcgk7LqLu1rDEEqr/zeXH6/GSz1yqdzBU+QpOytVWOd3tIc46cVH5uGZ7JM3IWp9NzcVV2Bfhf3bFNZpCNMqKUN+Xd4joFQBr6TkStxxtJAMkm7toa6s3tqZZ5cdjpp5YGngUaLL2kM/PCyHrjKaCpnekfrC1noM8piRM9lDqwIf5dYtEiaDgavjaEqLBpJSrFxi/QnGDpARVAtzDESewTM="}]},
     "customName": {"text":"Spider Catalyst","color":"blue","italic":false},
     "skyblockId": "SPIDER_CATALYST"
   },
   "TARANTULA_CATALYST": {
     "itemModel": "hypixel_skyblock:item/combat_1/tarantula_catalyst",
-    "profile": {"id":[1253347456,1030699132,-1211065326,-452172872],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTczODMyNDc4Mzk2MiwKICAicHJvZmlsZUlkIiA6ICIxMzEzZGFmMDc2OGQ0YmQ5Yjc1ODJkMGI1NWUwZGQxNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJMZW50aWNjaGllIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzRiZDY2MTdjMTNlOTA0OTlkMWM4ZDE1NjRjZGFlN2E5ODY1NTk0ZjMzYmYwYmEwNGM5NDFiMjQ5YWEzZjMwZDQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"NF/xtAtQeV+OZA1Z7+0p4uxcFB5EU08BaCTWjDkp4rcyj5GgvKpdQnP0FFLWcPX8pz2OUQC0y6UsJehGKVqnyh5gH3P/SqwOrsflIdRMDr/gNZb8dFy71GxKRAPrN4rSYUR3eZODu+UnTWXc9hVj2vxTP7pb/cC7gVC7b54VSZKn5RqFnxghaDQwri6f+nIbxzIdHbAJEF01IF41X+YhO1xWWeSrXljMftsz8DksX5sbVoim97wuSvSDa7G/jSUTSgvWbm5x+Iz3ed1KZHnW6cjc8ZJCZVB46Cg7gxdZBjcPq147gmx1XnE9s6WWqf/Tmp40DhERqzSqdVuKMjwa8BJxLLZGwUsPHQa34u8pYXhUh0lmVBl8W+wcLQ7Ko7jKb/q+wT3bAA6IgCH/jkKHwQ4amh3Hwofajt46n7bma1qz8lvZkaR+HgoufZvpchFQUlrqkMhSCdhY5RKJ59zVrLZWMw737ILE20LKzZaZpCmwXaFm0T7ZBsmF1sjz8qTbZxaWMSr/eY4ie9pHg8wGZ1bK8UoU19gbtwA1uRMsRE1IhnGruo7gBWTO/n7VUhP5kg6FVe1B3L7rktRRtDDTMJvesWXKNKPO9BiMSOqRVyteUSkWwrYvp30wrVy1eas4PSMFe8hDT4w6kXcTDlAH77ygEaWfd4A2Rs75E7MOpow="}]},
     "customName": {"text":"Tarantula Catalyst","color":"dark_purple","italic":false},
     "skyblockId": "TARANTULA_CATALYST"
   },
@@ -318,14 +334,54 @@
     "skyblockId": "RUNE"
   },
   "FURBALL": {
-    "profile": {"id":[-1305157241,1364213025,-1411048256,-1446141804],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY1MDAyODM4MDA4NCwKICAicHJvZmlsZUlkIiA6ICIzZmM3ZmRmOTM5NjM0YzQxOTExOTliYTNmN2NjM2ZlZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJZZWxlaGEiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjU0ODY3OGU0NGY5ZjYyZDM1MGMyNGEzZTAxOTA3YzA1NDViZWY2NjgxMDU5MDMzM2U2NTRiZDkzMWMxODdkYiIKICAgIH0KICB9Cn0=","signature":"vsLngdnFmPNuWlKmfpDcttdkqxA2tjTOeafwHqIbsEek4bcrhrVcbnco4yTKnqWq8pVcU+Al4X1umfik0NfUEqJI1kjP3jdLiNsB+x1MIAOqN0lvliZNXWSEVfnnSYvsoGOnSTHuFtsXGaosCwYF86rWFMrRZ1SZlnQmnkGJTm/LGO3ulnJ4KN/5UV/TVZ3nA4//J6H+BLo85K742O6mn0LAAfkdsrVTXPP12+TJHQdcAb05CdtLEp16iFS2tppeWtIr5fzLa/aJT7Xz1J+bGk2NJu7XFplT/Ql8Mv/4mEvJspe1x3bDMXcNQSm2kgvmfaH3XNyfjqTPkF2T5fg/J5OFfZdpEI3ev56+jRdMHaKoRN5HfOy6wsplYlqyYuvrlwcSi+5IgLmDPW4zTP7DSHkK/5dhzxii8RN0FqaR8JVnvLn2/jcsOFXl5zp4lxRXMZ1MXtqO0ptgeklpPsuJ7hZNQDh85dNDLq7YO/SrTrQlx653GDQAIZR700oYbv/vSrsaxZ+0wbzoTxZpqqrbemhAUnOQCQbu5yBreS+krWMXq8GtLcsgXclEowZrKbfLR01WgQ6/HVl4gBW9I2hnZo6f2U04kJ69avh2fPwnosWtxWSFxsZW8v33XDkURD2hPK7IF83vlUqBgp7rduyfl09oroDRddK1rAfd308WBAk="}]},
+    "itemModel": "hypixel_skyblock:item/power_stones/furball",
     "customName": {"text":"Furball","color":"blue","italic":false},
     "skyblockId": "FURBALL"
+  },
+  "SLAYENT_RING": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/slayent_ring",
+    "customName": {"text":"Slayen't Ring","color":"dark_purple","italic":false},
+    "skyblockId": "SLAYENT_RING"
   },
   "COUTURE_RUNE": {
     "profile": {"id":[-642079673,-1888079623,-1191651266,1963877512],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzU0NzI1NywKICAicHJvZmlsZUlkIiA6ICJhNTdmZDE5MGZmM2U0YjBkYTEzMmY2OGUzOTU3ZjViMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ4SGFubmFoNyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83MzRmYjMyMDMyMzNlZmJhZTgyNjI4YmQ0ZmNhNzM0OGNkMDcxZTViN2I1MjQwN2YxZDFkMjc5NGUzMTc5OWZmIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"tTNEOlYkdNuRIiUIhKGTwU6E8DQP/k7jzqddKULMa4xhwNlDafYQW90rLoH42zx5Xph1bcSXHb44zKIh+B31vwhzqFxx/ajIpZZkaTnYfnLUvzZ2NYMGu4KtnALS/ZrGh2GFrEkXLPwRP3/O8m2snJiztOQRVrHCA8PSzGy2esXypI+sWmXRNNKgpJc5mwFCVAnT55Vk9gwn9SHmxIUc+JMLylCeyKODyQo+LuAW6KGOq69EFTst47CfttJfqyPzrEn7cQUYQlLUXPEvQ8TJoxtNZXFgpSLTwMJeW+OagFhUMwto7L2rhO3mq8LOm/IyYAeP4N90qt75rKZybralbaeFcQhb5RI03mZuwCPEh88olDZfxNpDy9OHOGeTdQb8+HCClH4y00DJbUW9Xp+Jt8LA6ZA9kNO3MSjhlJlRX2m/F7Hd3O5UM+OpXjLkBnOaG4cryI+V/KVUnO6AM4mWjCUcWMRa7LwVp/u8EHvQ0Zmw9n4k6qFwA9IyME9nV22fHex5mnKmby3kAs4Pkg/ydj3o1YJdLpany91TT2vVnTWGN5pHLPEVQ8HhTTnIth41QYYjVe5FJ4Hq5hrl9bkD3thLMoKBcL0K4/H/Ex9puvlxShRdq2OKYqnruLDurp7GtvZMkokRTVEWNMzriJyW9sBX5odEFSmo3VeQiHgtXZ8="}]},
     "customName": {"text":"◆ Couture Rune I","color":"gold","italic":false},
     "skyblockId": "RUNE"
+  },
+  "BOWL_OF_FRESH_AIR": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/bowl_of_fresh_air",
+    "customName": {"text":"Bowl of Fresh Air","color":"dark_purple","italic":false},
+    "skyblockId": "BOWL_OF_FRESH_AIR"
+  },
+  "GOLDEN_TOOTH": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/golden_tooth",
+    "customName": {"text":"Golden Tooth","color":"blue","italic":false},
+    "skyblockId": "GOLDEN_TOOTH"
+  },
+  "PACKMASTER_SHARD": {
+    "profile": {"id":[-2076682327,-1633341265,-1961900992,-1614115044],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTc5NDMxODA1MTAwMywKICAicHJvZmlsZUlkIiA6ICJmYjZkM2E5Zjk3MWY0ZTdlYmQ0MjE2Yjk0MjE5NDA3NCIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xkZW5BcHBsZUdIRyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9lNDAwZGJhY2RhODkzZDRkY2Q2YTFlNzRmZjBkY2Q2MWIwOTE2M2RmMjY0NjlkYjBhOWY4NDY3MzIzMTlkYWMwIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"doUnQPrWms31Q+y7a3rHFOXR592u6ZCZZIGNbsEWGajzyyWMuV6QlKeu0mgc2pcGoMLHb9rFVaPwuwY+lW0eA3yl9ad+oa8H4I1ckVGAHHVlmTyvGoghY9wvpYJb/52WOqxX0PguJrw/55jgkX+Pj+ZP8RpRGX7nsTqgK9s/ckRRB1D1mIwuuesqMym8UNxSu/pxhBJSdmNBpLIGfvJN0vagvcvyqu1VS63BLNsQpfGrLpw+8wQ3ozH8nfI82i5VbLB8/P7fYgci4Rd6DOrcXdCbJs9s8jr3mlCXLfq6MgR+koqvEdUlSMIj/nm8OORM4idSeEiiAiOieSlO5MDgeeQOMiJQ7jj5d29m42Ki394L/qjcZ0VvwzWu02od5RcIdGVZlAuKqHkpW/BAMV5hPblp+B4yZdkE8M2Omi4wV57yrI191s/n+UJkUKJcMbp49x7K9RWZzYbBqw4zK0C3Lyxmw3CoYMoUrepQykymk4SJZjuA2GMRFIiFJShGn93zMTY+lxshH9daYSm7GaXSD/JrcJKEESQI85F+EUMmg9jqTn9XQALaoMXa4mUx9q+rbGsAJT0Rf/GpXNMIu6Vm4QtXl9fQDShrfP49kGW56IM+1kRKPlYUwxFE3RHz6bzFv8h05H2iRl1H9t3L59P2weMqWlVjV5v0Y1KEXlP/swU="}]},
+    "customName": {"text":"Packmaster Shard","color":"gold","italic":false},
+    "skyblockId": "ATTRIBUTE_SHARD"
+  },
+  "EVER_REGENERATING_HEART": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/ever_regenerating_heart",
+    "customName": {"text":"Ever Regenerating Heart","color":"gold","italic":false},
+    "skyblockId": "EVER_REGENERATING_HEART"
+  },
+  "NATURE_SPIRIT": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/nature_spirit",
+    "customName": {"text":"Nature Spirit","color":"gold","italic":false},
+    "skyblockId": "NATURE_SPIRIT"
+  },
+  "POINTY_EYE": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/pointy_eye",
+    "customName": {"text":"Pointy Eye","color":"gold","italic":false},
+    "skyblockId": "POINTY_EYE"
+  },
+  "SOUL_OF_THE_OMEGA": {
+    "itemModel": "hypixel_skyblock:item/slayer/wolf/spirit_of_the_omega",
+    "customName": {"text":"Soul of the Omega","color":"gold","italic":false},
+    "skyblockId": "SOUL_OF_THE_OMEGA"
   },
   "DYE_CELESTE": {
     "profile": {"id":[2095044483,1452816997,-1562273896,1358099969],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk5NzIyMywKICAicHJvZmlsZUlkIiA6ICJjZjc4YzFkZjE3ZTI0Y2Q5YTIxYmU4NWQ0NDk5ZWE4ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXR0c0FybW9yU3RhbmRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgwMjg5MTgxMmE1MmVkNmVkNDM3NjcyYjNlNmIyMTQ0OTViOTY1MTgwMGFlZjg3NTQ0YWM1YmQxOTM3NTgyOTciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"JJyO5mkI2+I04BbMVCrQXjAO74sJGLguyCTK2427xpW8bp+VVwRrui30iPPDxSNveqeJIGrf9LBvANQmvjR4YqTH1HxHTPiBlFwNcHg2q69Pk+uAr+sOh0WxL4qpTzeRZNEFPks6FVGRNaq6YxFjotX6blqg/SFd38CgTXizi138oCNnRp8kMk3pcWJQdMuUjS4qDgt+5Wp3byGny7MCbYV7QbBA7ZugNy3Ts3+EzlDSP1Zck9XPjs9OspvoCB/TnVtkIm/RwXdBx2owrmrvEodjc/KUZq5d6l17O4Q8ItHJAhwxXJ5kTZYllxCiKtcgMLTPBhSG2k24JzgW9pGy+1EY6JsE1BfU5qS9i6LgvBijr+AgO0sdwaJdPw1iRGCsDDonRGXNbJaVMJgPEb85yFG2qjDbpkxqjtC/CPoY6JmiTv301QEwmClyzE/aO9fuQaQM7tgQoyTuGDDs37Z7m+8Vtd13RAobgeg4aQErYAHmqHM8AHGyhdS+aqv2ZxGSYNumzc6+gNZJf1ziO/u9RE6PeRgoAGCBMzCuAPqcUlYaHGL9YkTq/3Ybuc0FgG4b+fyvyJvUV7/djkDhf97zN/kB7ckx2IJb5lV0vpORxQyO8dub8r6aHwvEyo3z7M3IR8W8IoHvJQw/eHLSJZYsRocf9tXnT9s6d+PcTDeCZOg="}]},
@@ -339,7 +395,6 @@
   },
   "SUMMONING_EYE": {
     "itemModel": "hypixel_skyblock:item/uncategorized/summoning_eye",
-    "profile": {"id":[-1351818467,-887082535,-1839367844,718227842],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTYwMTg3NzExNDUyMSwKICAicHJvZmlsZUlkIiA6ICI0ZDcwNDg2ZjUwOTI0ZDMzODZiYmZjOWMxMmJhYjRhZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJzaXJGYWJpb3pzY2hlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2QzZDQ4MjI0YWZmODUzNTdjMzc0NTk1MWE0ZDg1ZTkyNGExMmMyNTgwZGMzYWQyODU0Y2JjZjNjMTJhZWE0ZDciCiAgICB9CiAgfQp9","signature":"hzMN8oXRFlv7P9oeG/VNbX0780/yEBLKpL3a44eMxTK9zCZHGoSJk7hlgipAn+aCRfLmpc7aidaCpeEHDQYf+h4rV9Teoajj1/vB4TVh6Ghzhoi28/guzNTx05AxpCrFsKdxycCOL0HUUozxmHSx3/zAltBIhMKevZ5KXA06PB8Z5goGcI1B1LTEIxBPror36aNLlEqiy3GJa0HinkiEALfnUwfdnMsNYbNbu7UwH2Cm3iTTLlm6T4cdnNDjuGLH5I79Ou5Y/1UPmHexy+CgAlBDVoL7l/fXpJrqSvl4yx1KEea7TqbJA88EUBJfLC9yWdW0EX3yWDorKjg/g5m1QCKaLGTUSZNahm2yXqDfPyJw5llo4AwiapbaLXzSoZJByWtQu/Ad2D+aZ3hPhg+d1qd/d/Q74NzaF5iWy8DeX06uJw8E4tPK1mdye/Cm07rfoJStkMmG9cs1J1yYTWGyPp8zCmHHAlIwmb8RolWkL45Xd/Ggi1pgZ5DLh6s+OlC7DyHzwO2fUzC1nzhAZAtz1eC5EKZbFY6uuuT8dAAKkHSdFx+6ZtHAKlik5/+vaHnwe0PEkE9ygvt1GwKyI2FGUCrqWLC9nSXbieUnv8dQahAACwIrYrQTMAo0mEct0NDT1OO1rU9gdNoG0yvOlkhK6EiL+qVC02AbJmFk+/DRQ7c="}]},
     "customName": {"text":"Summoning Eye","color":"dark_purple","italic":false},
     "skyblockId": "SUMMONING_EYE"
   },
@@ -349,7 +404,7 @@
     "skyblockId": "TRANSMISSION_TUNER"
   },
   "HAZMAT_ENDERMAN": {
-    "profile": {"id":[929245811,-25018776,-1804186200,303545824],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY0OTQxNzMzNTczMiwKICAicHJvZmlsZUlkIiA6ICJlM2I0NDVjODQ3ZjU0OGZiOGM4ZmEzZjFmN2VmYmE4ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5pRGlnZ2VyVGVzdCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83MWU3Mjg5MGE3OWU1MDBjZjEzYTk3ZDEzNzRjNWFjOGE0ZjE1YTllMGQ2ODg1OTk3ZmM2ZjJlM2MxMTI1NGMiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"kMd6OLRT9A+RDVBNsf1uu503SzpzwmMuXuAKJvRqAnPR7+siWqJxj8LbVvr6Pe/g3dd0VcMoFToDgEPp4sTc2KAMaMd2RyGAQlSxeYSosAnWIylqhJc5wGBXdBSjthIyKv0nRhx2VoQ8jRbBunClbRgaxgE33s36aci0y8G53OlBOxMLyH9ZPfrbUnd2qjcvDIcADNNR7yNk9nSom76c84UJHB91Dyd8ShIpx3Zu1np9FM2URmFd9cie/nlGEWOFfd4qvTlOwZWfJa4e2kYmpJXR1Zw0En5kKePPKuSrK07DcjAcOiwupd9+VH12oMDNF1M8n1fH8MMZZlw8/frHrwDl+KfBVcH//OVCd2d7+DZeRoRPw9Q+u6VSax5CMPadOG2uGvJcUdq5/IrdlN71BCvHURifMpu6C0+uECpUtGZRZJIp4uxvVt6uCs7C41PKk5vp/MgnH4zjTM4+jJBSXE4r99mO5F0rsnwYlzXSNZgcuyYj3BkBwKI8uiVb+CIirXQXGXJ4QNtHt6mK64K06BtWxzAkMADG7HtXWXJVJM4nUz46qlHf5izocCqhYbkb84iS0JcEw86XtvMPEdV3RelIUFZDXIzyp3zqNteq5hwCr6EcYIMHVUx+nYTysXRUkS/oyqoG+FO8bfmE4aAOpPslR0qMx+H85uaFasf3UO4="}]},
+    "itemModel": "hypixel_skyblock:item/power_stones/hazmat_enderman",
     "customName": {"text":"Hazmat Enderman","color":"gold","italic":false},
     "skyblockId": "HAZMAT_ENDERMAN"
   },
@@ -415,7 +470,6 @@
   },
   "ARROW_BUNDLE_MAGMA": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/arrows/bundle_of_magma_arrows",
-    "profile": {"id":[2008919715,1849376099,-1190503321,994589619],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY1OTc0OTYwNDQ3NCwKICAicHJvZmlsZUlkIiA6ICIyNDIyZWM1ZWFiZDM0MDQ5YmYzNjBlOTFiMTFhMmFmZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJsYXJnZWJyZWFzdHMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjRkZmFmZTdhYjhlODY5NWE1NmQzMWNjODY2NjcwNWQ2MWVkOTNiMWM1MTkxMGMyMmY0YTk1MGViNTVmMDRkZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9","signature":"tlIdwPiteup+lUxJmdHuoHZkZnoJU8mYTZ/dbIDghvb2G6R7wJ/GRUssafDv3IFZlym7TsRzP9fDoKCTGOiMYLxGoNWeOq2ySdT9lzeOKUDdteB3NLTsfmgkJb/LRuF/wFDR7j7+7+auQjEKyO5Dm/UqYLG1jKH1lsx2I1eE0l73dMz8jA8J68T/Bt5YQrH/nzCOCDAGJdt20HnG/2KuHqH3bjKDsFVBWbqtMRbKm1HRxoZWIASEaa5MU5BhCoA4a0yql4HBkWNqrc90ZfDeBTARlQDwE3gMos4AJ6wlML9SkpwckpOJh7p/8daD7o6YjXdlVBjn2MpJw9p7f3AlanWcH05E+eUW/Tz9tX13Z9EbxEjyFd3ICjnmdsqdSTQpEhju8uUU5+nq50JgbqWAib3c5JY7HOMUmCOOwnG3Lv9m0tIb1lIJEOgGSZV3AVdR0bLsv72rj8iM8FSxr+lHKTJwSfTgMwNxvVqTKZgDkWFJLVFcDxKLxkonVd4RSDZVKtuzhreZXIdFHnw8hM0l3KFt4skWH7tEKu9E3Gqou5jRapqUFBelY1BFwPpau+Aun7gM8BVpFKN5MaKyI7l113FQf7Jtw1NxjFP2z98699wOt8h8HtzP8UNfxgNStzD8kPihanANV2SpUnvA4UZLkc559tMPMnPW82juBQpDy1w="}]},
     "customName": {"text":"Bundle of Magma Arrows","color":"dark_purple","italic":false},
     "skyblockId": "ARROW_BUNDLE_MAGMA"
   },
@@ -425,43 +479,37 @@
     "skyblockId": "MANA_DISINTEGRATOR"
   },
   "SCORCHED_BOOKS": {
-    "profile": {"id":[-782607399,871445302,-1770414776,-2017964388],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY1MDAyODQxNjk4MSwKICAicHJvZmlsZUlkIiA6ICIzNmMxODk4ZjlhZGE0NjZlYjk0ZDFmZWFmMjQ0MTkxMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJMdW5haWFuIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQ2ZWU3ZTkwNjY4NmFiZDVlYzE5MmIwNzkzMTRjNDVmMWZiODE3MWQ5ZTEzY2FhNGNmOWY2M2FmYzIyNjNmZDUiCiAgICB9CiAgfQp9","signature":"qGNat3HKL/DnwkiHzPl9Zc1jOzjFQS1xB0nlEDZ2DVix/4029GUgmbWedzxlYhe3R39Ngi4isEpBc9ujmPSf3MummvN9ss59pyhhraBuqtweU/zkfbcCu9JYYiR9D7YUCSqHDEBxrKkxBVcr9wBLJUf0eFA8VD7mqF/2mVHg9ZbG6Ihif98X1+x7xHDNzT2cf/blzCpMcKORLumaKEQmPzBIQxLBzdmgn1+U7sLBle4Ktic2mbTFscLq2LTy66z5FYpMDjwb96L/Rw9S1oaMnv3D+EHczR7La+ye3itlALyDM/vfvuVUJz4EizLIQwlodEVBVyyr0qkjjpJuZj86s+FljzAADNU/6XLguATuhiDBKV9d5VaMa1RgmNzVYS1OqJtMhU6tfUSVYuw+WqGcJeiWu3XEbEiKyGQsiE5KKRtZZ/I1d1NN0xoxFvFiUql/2IQUVVZ7jUx8IbZ1BLpPKxuk4VOe0Ug+i2xI2uVb+JyaGp3hnBI+C2Jz0tufm+bdSrkjZ58P3be3Q5v42FQfObYd0MDz90yxszSYO4XSdRuR6ZHsycqNle0Bcz0mSZExNx4BfduljYksYFHPYLkL64YHKpm6Ztibu+npl2t4u+i+NrIxPb77+K14Eyimo5LSmIOBADQbVE51v2cnduWHIUnKrC020F98WCDhPqkSteQ="}]},
+    "itemModel": "hypixel_skyblock:item/power_stones/scorched_books",
     "customName": {"text":"Scorched Books","color":"light_purple","italic":false},
     "skyblockId": "SCORCHED_BOOKS"
   },
   "KELVIN_INVERTER": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/pets_related/kelvin_inverter",
-    "profile": {"id":[568480882,1762605374,-1649438214,-2119748324],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY4NTkwODkzNTIxMywKICAicHJvZmlsZUlkIiA6ICIxZGQ4YmU5YTljMDc0OGU4OTZjZjgwNDNjNTMxMWEzNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJHaWdhQ2F0VG95IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQ0NWJhNGIxMGVkNzZjM2YxM2Q0NmJjOTlmMjRiNTc0M2U5MmRkYmQ2ZjY3MTZjMzg1YzA4MzA1ZmRiYzk5OWUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"bFxJLdUWFmz9X1m1hS8lONWx0Q+frufmAQD6/f6ygNqCEhjwMPYev+Xr+S8+7Nbf5HS2K/G6ZTRSpMUa1vtYaZbpXDVAMxkedBGe/7lgZrlkhYqcbjHISHCrmqo4j0J+9lWeGFZ8sx3AzTuSIBYx9n5oxhSHyeN6E6BSqpHKKlWKYbJzZeN6LnZiNxA2MFn2XZhTFPSHppfZ19p6kBXuja7UwdICGVFFISdDnNs+IJivQr+c4NhsRBILgaGIsQGQYB1zC1L2tt+UhN7uruuFifEh2RLLTBEoG92iReL0nhoDIaQAa2SNHwKAzQf4zPoX16SWKDkcrCvMiu2H7MrQCpqQ3P67C30yMBUeTt54/tsIjRacVPxTIVXWyYGDqjS6infsgbTUft1PCfTlQA1fnEZZ+W150A1M4BqWw5eKJyq0EOnmnQYlzr7k5AmK0QyxdBXrcA3BIZtuy/J/Z7G/XQGrWaefxuXYoKMe2UIgoEv6mDQdYrKbXeEeETpQ1azdQtJmMwv0CgGaFgz9O2mYCgKYh6OH2BCR9EvDlo7KlTaz36JB7VLshNflDSQExBZgDfAeh6Y4ihNHXDjufX4BEWHE24Oh1yZFZQJklh2dxcwSGKucRklZtJVJKiWyZTyur0QEojVdIzxOBYr+PRvqWKSqOEoo8uJHrLircsPsFig="}]},
     "customName": {"text":"Kelvin Inverter","color":"blue","italic":false},
     "skyblockId": "KELVIN_INVERTER"
   },
   "BLAZE_ROD_DISTILLATE": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/blaze_rod_distillate",
-    "profile": {"id":[58273372,1069694575,-1150989430,2121072652],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY3NjI5NTY2NzU0MiwKICAicHJvZmlsZUlkIiA6ICI0ODI1MmJmMjE0Yzk0Y2JjODZiMWRkNjgxNDA5NmYxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJNZWNoYW5pY2FsX2hpdmUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFlODEzYTNhMzgwZTNlYjIwMWMyNGI5NjYxZjZlZGIzOWJkZjQyYTg4OTg5ZjgxYTkwZjc3MTk5N2Q2ZjVjZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9","signature":"Jppc/+CfZxL2NOKLFQC+PvDwHM4m38sn322OrQMIdZxTBnI3ymjbxyCqSo6iQQcIHIdpg+ADQGlzYObVt/vCnz3i13dZK8SXI0aYAdrTZy/tqCIFgaMILH+QK90U4+h+slQKS6rB8s0cwjbw3FClQg6oSQm2Dxhs0GuFVTtMISO3kamnbrmWo6He5wSgPUI5It5t6gQfZl1BjFOm7XsdVZ8uG7GzqrUZiNTtimTQ8R9y+P/imgsTs+8ZmnZYUevlLsvoePBCMZlXqSs3Sv6c7IA05LQvzRAaRFiGFCJUO28bVkklZqqupctyikvvj6UzUI+GmwysKB3H2lP+7u6N3Gki99VfdMC/haPb0OZ+K9NY0dbCKUPKxIsePglhOfy3S4rt6L+lOx6Liw/+AQ4qX4jcCBfBE/jNEzxH/UgJOh6Y80hEnjM1qQ6Jy/jnDPi4Yb7Xv/4eAoCTmRPDXZejnw+2n1gPzmw2AkN/Cx9sIaWuTVwK7jlSSQTFIYcFRcJIMF9PJP+lVoLtZ31d4grpTY9Ec+MWIbR/WBOUr0GjNcAF7eYCUuEplr5BfHEg6z6U/ojcTTfJxnqp1zkZUAKLByGmnEcw5YBIIzhpPz/960Fdb7Y1P/3Vr1yk6/xuU+ZA2q9tUSCiRPT76+MYuqN1+RHeacrKH4t33Fpd6ty11IE="}]},
     "customName": {"text":"Blaze Rod Distillate","color":"blue","italic":false},
     "skyblockId": "BLAZE_ROD_DISTILLATE"
   },
   "GLOWSTONE_DUST_DISTILLATE": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/glowstone_distillate",
-    "profile": {"id":[-1904585365,1796485594,-2089408460,-1524669855],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY1OTc0ODk1NzQ2MCwKICAicHJvZmlsZUlkIiA6ICI3ZGEyYWIzYTkzY2E0OGVlODMwNDhhZmMzYjgwZTY4ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xkYXBmZWwiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBkMTc0ZTM3MGU0NzI3NTYzOGZlMmQ2Yjg2ZmNkZmU0NDk2ZWI0NTI2NWFkMTEzOTM2ODk0NzBkZjVlZTJiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"icnLXdouZr1oyo8wLxjhR6Pse+giCfqOJV4kW614Lqjdc/otefxrrzsz7wvrszIDMFTYG0fJpVgEUTDhqNPthJ6rNGWXmsS3ap7EgCB75RaPxkV4ALh+RLYHkjwa3jT1zcWZEb3j4nmvB6fBnACuxvaUT0LP3G2eKF0kpVHkj9PyrW3Xp8YIjs2aHu75yNEGQJoxNMwmOrRuBfnVEWs6Dym7mkGrv3xDshGM9HetILf7M54oBeiVTYrTCrKn9lazziGrL+qhN+RzbSaocgppQz3ctj55p2lrrnlj3+FO9A6aUeVjmCaRfvMYzC/ChR+NXLtILXetI0lEdH4iEPfu3PE5dsuph9UxAj35tzMRCEKni2AHct/4H3W88PfACjSTQEVv+VN7R/ODCSgQJytwaWzLddCAFvNhEpeZF/iadZz0hEXeDZ6aK7L3I/e5JrIbmF5V7L2dyzPPykpkrtzSaXZrTKtDi8889r9tzV6Sdz7JHfS/254sQx3sPzLzCLxdU/fLd2h3s05qbfYDtXT7pdaEAsSc1BRPb0CygEy8rXFPkeca8afzKqwHQdRGkThxOhG/fLiE/LvHMMR/47SzPiXMBHASPfyFLDDX1DPyahQI8JBYfuMZfmf0ee/Br/FKEphQcda95NzA/jylq8cIKbEVTr/DDXzG1hsod+kINwE="}]},
     "customName": {"text":"Glowstone Distillate","color":"blue","italic":false},
     "skyblockId": "GLOWSTONE_DUST_DISTILLATE"
   },
   "MAGMA_CREAM_DISTILLATE": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/magma_cream_distillate",
-    "profile": {"id":[1286847790,-2138230106,-1304883527,38614224],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjAzMDc1OCwKICAicHJvZmlsZUlkIiA6ICJhN2E4YWY1NTk0ZGQ0OTJjYWViNjc1NzUzMzRlNmM0OCIsCiAgInByb2ZpbGVOYW1lIiA6ICJpdHNUcmFjZXJvdXRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZjZGY2MzY4NzdmMGExZWRiMzVhZWQ0Y2MxZmQwZTljOWEwNGNmYjhlODgwOWQ0NWNkMzUxNGFlMDVhZDJhZjAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"GzAEnNu/dcwOqj4OSzx4wFUYLLTeQyrsNZ915EncpBVB2wMXSelsfZw3ulqU3kh0o8sOVpUK/4CFyWwmpQRCH+hCwj8mgTlldzJwd7NC7+xqGISeEVjFiK+8hxm3ZCDJCvP+u+8wZxfKJFcG+1NnD5/B6SL9s8QKYxviu7jblGzkbloL35iERKNCfrxc9MKvcxDzhQk3G81ZliViAqtwxlMFCKOGNrmVaw31M3g+McbNBAiWrcKUq8jfm51DD87v0tnBhnUXopBO0L0YCLA8iP3PHMew/m6DJL7icbc/D+Q7yq5l80eWBWre1aZhZyYqCeGLRvF1sLNxGhb9xnNwHFP2NAYIJMmqgqREZt2g069CjaO3RMl2/u23NeZ9HAPpf7FFQI9sStCvxXiJH/mrI81EF87Y9e0O0IQ8pn+hvMZatV2XdIEq6gXkEnMNIf+N5PufMtulEwuN1Xd4fgIs1bh8Kun/T4ynbtqxS3LXeiIz+nJGkzsCXTP9zZAV/V0IpbsC3Uc640lostUfnU140DAxGZiRWI67Z2io5hGjir8x67OgzZ1lvcbS+t0lyJ+Wvmn02E+xwelE89js+6dMG4OA1DkFc3hc8JJQOGcYRsBjJ7dkgsv0C4eVn+HAkVuJQktQYDvFVB8qqa6bpEtUSd+3cQLOYzoQUM3ot/LH8h4="}]},
     "customName": {"text":"Magma Cream Distillate","color":"blue","italic":false},
     "skyblockId": "MAGMA_CREAM_DISTILLATE"
   },
   "NETHER_STALK_DISTILLATE": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/nether_wart_distillate",
-    "profile": {"id":[1286847790,-2138230106,-1304883527,38614224],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjAzMDc1OCwKICAicHJvZmlsZUlkIiA6ICJhN2E4YWY1NTk0ZGQ0OTJjYWViNjc1NzUzMzRlNmM0OCIsCiAgInByb2ZpbGVOYW1lIiA6ICJpdHNUcmFjZXJvdXRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZjZGY2MzY4NzdmMGExZWRiMzVhZWQ0Y2MxZmQwZTljOWEwNGNmYjhlODgwOWQ0NWNkMzUxNGFlMDVhZDJhZjAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"GzAEnNu/dcwOqj4OSzx4wFUYLLTeQyrsNZ915EncpBVB2wMXSelsfZw3ulqU3kh0o8sOVpUK/4CFyWwmpQRCH+hCwj8mgTlldzJwd7NC7+xqGISeEVjFiK+8hxm3ZCDJCvP+u+8wZxfKJFcG+1NnD5/B6SL9s8QKYxviu7jblGzkbloL35iERKNCfrxc9MKvcxDzhQk3G81ZliViAqtwxlMFCKOGNrmVaw31M3g+McbNBAiWrcKUq8jfm51DD87v0tnBhnUXopBO0L0YCLA8iP3PHMew/m6DJL7icbc/D+Q7yq5l80eWBWre1aZhZyYqCeGLRvF1sLNxGhb9xnNwHFP2NAYIJMmqgqREZt2g069CjaO3RMl2/u23NeZ9HAPpf7FFQI9sStCvxXiJH/mrI81EF87Y9e0O0IQ8pn+hvMZatV2XdIEq6gXkEnMNIf+N5PufMtulEwuN1Xd4fgIs1bh8Kun/T4ynbtqxS3LXeiIz+nJGkzsCXTP9zZAV/V0IpbsC3Uc640lostUfnU140DAxGZiRWI67Z2io5hGjir8x67OgzZ1lvcbS+t0lyJ+Wvmn02E+xwelE89js+6dMG4OA1DkFc3hc8JJQOGcYRsBjJ7dkgsv0C4eVn+HAkVuJQktQYDvFVB8qqa6bpEtUSd+3cQLOYzoQUM3ot/LH8h4="}]},
     "customName": {"text":"Nether Wart Distillate","color":"blue","italic":false},
     "skyblockId": "NETHER_STALK_DISTILLATE"
   },
   "CRUDE_GABAGOOL_DISTILLATE": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/gabagool_distillate",
-    "profile": {"id":[-534015418,1649097451,-1084701188,-1008608147],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY1OTc0OTAwMzY1MSwKICAicHJvZmlsZUlkIiA6ICI1NTZjNDNmOWJmZjU0MjI1OTI0NDU5M2EwN2QyYzE1MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHaW50b2tsIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2FmZDIzMzNiNWVlNDllYzVlM2FmNGM2ZjQ1NTUwYmM0NGY4OGJmYjRhZDBhYjI3YmFhMzM5YTA0Yjk0Mzk3YTIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"UOe2sTloSrSKcy2Recgkba5w8JU9izL6/83LIN+3I0C6/Pd+m6vE2O7WPKE4686KzXaqDGaWbMMaT1rqxyyghsvzO/Hbwl4Ihpt1EaPHLw0wNaeb2iI1e8g3gGxrkLeRrl8MCrxYhAC4jQEIbFl6Y8209rWPUZBH5pNQnQiYGNSPJCkV46y8fiHglgrhtjlJTLBjz6jYTXQkzT0lTQWwx5e4g+5Bkpcox/QtlZI0DYX6AnuCDOmfiA0oxL/8i51nGRclwV0zYhJrNyFMJgtLgqPs63YPDPmx6Zj034hEYto2kcdbaxpQoqT2qF4oUwhH+TIiozwLQxH1IVPwi3jiZUEWbqt/Cgbotp2T8Q8hfg6JRBztxkaVs+vCIlR/EnlYy4/EkvbXT6JXYYaUJf7OmXOJk+2U8ThgTFBJrHlEiSFMDxGdR54Wa9kZNq1/U98TOmpybH6H0yEKkHLk75h1m9guSKDLkD8SkM94gdclnWc4eaUp3K5WbGnRbpsYZWb+8dlHIxlyl0r4/Q+u5LyhPnHHon6AfZBwf1B2VnamQe+8cMkGMZdpvAgXFoQokf06GER62YihufN4NlZvK9GjBzpJRPsgRW+lz/3+Ebwjx1fkpvrRu04INi0ESeWwuq8syVLlladbGzoihhZpk6VJVCrGZaTaC76UMn/PHVOgVM0="}]},
     "customName": {"text":"Gabagool Distillate","color":"blue","italic":false},
     "skyblockId": "CRUDE_GABAGOOL_DISTILLATE"
   },
@@ -482,7 +530,6 @@
   },
   "FLAWED_OPAL_GEM": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem",
-    "profile": {"id":[1746479720,-384093462,-1435707578,-1690220453],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MTk4MzkyNCwKICAicHJvZmlsZUlkIiA6ICI4YjA2ZmU5ZGNjNjg0NDNmYWNmM2QzODA0NWNkNTMyNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDYXN0aWVsY3ZyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2VhZGMzYmNkZDdjNzAxYjYzZjhiOGI0YTk2ZTQyOTMxNmEwODM4ODY2OWQ5YTk4YzFhOTg3OTE3MjliOTYxZGYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"N8hqI/l5uYHoMsjhKNv5Fo7JPOIZ8q89Q+FaRUH4i7oBltRwf1fprOUJurQvRKV6oRiEw9ef/RBb90s1iq/QVuL9vz39gwVUfihO6X8HgknrrbJJ0o5vGKZeBSTxlS3Z+ElLSP9xhcyyGjbKcJbPSG8BCr9zU4XLVKL0YQqWcELdEeKqRKytYslym9L4hkssqGM3/7GiG7kUay8LNXJuvfDLBrC1JkKLrfZc9ZZYUfaHQ/WuZjCwv3ksKwtitRbEXUSiIFf5lhEiRNuEXzvK56asDxGLLjkRIb+VLD8JWR2Sf1fYiEswP6e+mqVh2NfK+OWE/sGxtRD0elEdH369Ion6bT5uGKt5ztPu+u8YQ2yN0T85HZ+AjjLCzfDxz5IgQAZtKUuHErzOhzPSdU2tkWSOp7FBbioLuTqd4ZGbTT2HsWd7YB61+7O+3/GYV/RsQEU0ntf8j9kXAgZ8NtOW2li0O7kSxwUf/pRWBLMqdb8InFdZ7P0+dqzVa+U+HH3UYwk6TcQgxFq4C0q9dYSgQ7gSAuGpWQSA3B7wuPulQhkVgWe8MGEXe2Z9kxOC2bplpb3Ng5an1fqVxeCobaBnsza6tb+Vwfi9tq96BWTyZkLMKzPu83GiswVFsL+cM4bmyl/k1Ty4ZbVYDk6jAM6jh/iSZy9VVR8fZ5R1/c5PFqI="}]},
     "customName": {"text":" Flawed Opal Gemstone","color":"green","italic":false},
     "skyblockId": "FLAWED_OPAL_GEM"
   },
@@ -493,7 +540,6 @@
   },
   "SUBZERO_INVERTER": {
     "itemModel": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter",
-    "profile": {"id":[-217203143,-882230939,-2105613128,1798133822],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjAzNzMzMywKICAicHJvZmlsZUlkIiA6ICJmZGRmY2M4NjZmNWQ0N2JiOWE1ZmIwYmRiMzViYjQyYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrYWRpcmNhbnBlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk4ZjgwOTkwOWE0ZDRjZGU3ZjJhNzlkOTk4MjA1ZTQ4MTRiY2JiN2Q0YmM2MDJhMWQ1ODI2MjI0YWUwMjE3ODYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==","signature":"Fs3AKYJ4veHIaTztoRNl7IROOJjV1eEyYXUDZtkokj5gDZgKB09i9+6W9TkDimLQAs4KnVvbsdf6jGAnsln/0i5rJOo5xoWtQdMaEqK1FYK73x8+nqe/ooOHi7bkxW7bPHBHKvc8wEj2e5TYTAEmsZy3RAzJLrY8Kze/e04UcadEo4tgoarImmtu7/fyrwDphzGUyfXq6aNKDzDtORaO7X30BkxOFhb378tgKbwB37AoaAxL8f5X8IxB7JNSylCsMEwaSg+htu0zwkZRBql4QbVGLiIUk8w/ckvmELtLyrrYc7DC5X96aRQWrYmYHpnpK+vBmT0vBiRMIiKkZkwu2e3+lfF5lsPGyG2HR2p1v1kQOPORNTCJBISUA20/7/0T849omo+iv2UCswGOg54M7xxH8eNGvT+M7PFZh6V6qmNJJlW6JVfeBqNEJIzYP2kl3sMj/JRRpi0Y3TkDMO15V8CRSrg32pvGI4t5404HZIjc1+Dm8tH9KtxQ92Fn/ee4SX2lBU9pWHMSd66l4mNlMEj/9eewdvzszD+XmsNL2H0yQOC+b8LbTn4gQaaVZ67rWFZ5qEt37M14TNGDmqoZQFOjM9K8bnDuadQemVvrRmXLQBsi4VDKXCDvw3YbSMdph7L3YOuW4O8wLxsFvV0tR4STZWxALanZfMbN7JcTYP4="}]},
     "customName": {"text":"Subzero Inverter","color":"gold","italic":false},
     "skyblockId": "SUBZERO_INVERTER"
   },
@@ -513,7 +559,7 @@
     "skyblockId": "RUNE"
   },
   "BUBBA_BLISTER": {
-    "profile": {"id":[-221750077,-42385516,-2021373385,-1672517439],"properties":[{"name":"textures","value":"ewogICJ0aW1lc3RhbXAiIDogMTY3MjQyMjMxMTU2NywKICAicHJvZmlsZUlkIiA6ICJlOWRlMDE0NjExZDI0NGY5OTVjNmNiMjhkMDk5MWExNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJFbGl6YWJldGhUcnVzcyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82Y2I1NzI3Yjk4NmMzNmUwNzU4MjE0OGI4ODYxMDJjZjgwNzBiMGVlM2FhMzc3MWIyNDY0MzkzZjU4OGE4MzJkIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=","signature":"uZNjbhUY/pXTTbIo/yE5uT/45qjzUxstikCJeSUmXKOluGQDNlI0U2NOWBAKwYqswrlbX81VVhtsy+U05KjhmWiNNamLCv9Ivyr+neK7KGGKcRC/Bo4zDg9Zfgw1U3HUS7LxGhnHXQkvYv2zasdaLtcCKxgIkFm74CFBrqs3vxsk1kZKeS+vTOWMQJjedU8IpCb6x+jTZXbLnwQRrWz7Top1r12Uwt8n8FmlPMlZxMHktAANKh1xhr8G5pregd8B8ntQHhIrjDcDO0uCsVbzUj0sVKe+UQ6oi4eu5T/1YkMpQm6PAviYCTlgroMvxo9FFIQhX7ZjeBrbB+2jrtlhYw5fp0y1m0Rw5uaAvdMy++op/KsvKhaqZ9yZHEc2To9RXgKtwqCzJd7ATb5Tr4rKr4nww6QkAY/Tfgc9eiKvomXb++ZbdLqrt0yAfouxkPx1LeoxCyeHookEJAl1gWciNDgkfsrAT6VnydnJhd2UNb4T19h9hp3i3QChNzaTpLlw5kbLUiK2JcVoyPQ+8lkDeyD3kgYcswryRrIyRXduwPh1VgWC85k530/EMoUHfQ0xLT5xhXqlP6qxs/Tqn5l4UWNNyed6BWR5toT3tIyl4TKKQPK3bcafysYU0O6ttUmJPHDM7hlf837epvRiCM0xtjaDDbVmQoKSl/I+IAf3saU="}]},
+    "itemModel": "hypixel_skyblock:item/power_stones/bubba_blister",
     "customName": {"text":"Bubba Blister","color":"gold","italic":false},
     "skyblockId": "BUBBA_BLISTER"
   },

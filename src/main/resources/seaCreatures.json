@@ -69,10 +69,10 @@
     "rarity": "UNCOMMON",
     "spawnMessage": "The Grinch stole Jerry's Gifts...get them back!"
   },
-  "GUARDIAN_DEFENDER": {
-    "name": "Guardian Defender",
-    "rarity": "EPIC",
-    "spawnMessage": "You've discovered a Guardian Defender of the sea."
+  "HUB_GUARDIAN": {
+    "name": "Hub Guardian",
+    "rarity": "LEGENDARY",
+    "spawnMessage": "You've discovered a Hub Guardian of the sea."
   },
   "LARGE_MITHRIL_GRUBBER": {
     "name": "Mithril Grubber",
@@ -236,7 +236,7 @@
   },
   "WATER_HYDRA": {
     "name": "Water Hydra",
-    "rarity": "LEGENDARY",
+    "rarity": "MYTHIC",
     "spawnMessage": "The Water Hydra has come to test your strength."
   },
   "WATER_WORM": {
@@ -433,5 +433,10 @@
     "name": "Giant Isopod",
     "rarity": "MYTHIC",
     "spawnMessage": "A Giant Isopod was dredged up from the depths!"
+  },
+  "OUTPOST_PROTECTOR": {
+    "name": "Outpost Protector",
+    "rarity": "EPIC",
+    "spawnMessage": "You have awoken the Outpost Protector, prepare for a battle!"
   }
 }

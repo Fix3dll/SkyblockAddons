@@ -1248,6 +1248,17 @@
       "appliedTo": [
         "AXE"
       ]
+    },
+    "butcher": {
+      "goodLevel": 5,
+      "loreName": "Butcher",
+      "maxLevel": 7,
+      "nbtName": "butcher",
+      "appliedTo": [
+        "SWORD",
+        "LONGSWORD",
+        "GAUNTLET"
+      ]
     }
   },
   "STACKING": {
