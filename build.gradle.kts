@@ -4,7 +4,7 @@ import java.text.ParseException
 
 plugins {
     java
-    id("net.fabricmc.fabric-loom") version ("1.18-SNAPSHOT")
+    id("net.fabricmc.fabric-loom") version ("1.19-SNAPSHOT")
     id("com.gradleup.shadow") version ("9.6.1")
     id("io.freefair.lombok") version ("9.8.2")
 }
@@ -130,6 +130,7 @@ dependencies {
     compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${gradleProperty("rei_version")}") {
         exclude("net.fabricmc.fabric-api")
     }
+    compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
     // SkyBlock Item List compat
     compileOnly("com.operationpotato:skyblock-item-list-api:0.0.20+26.2")
 

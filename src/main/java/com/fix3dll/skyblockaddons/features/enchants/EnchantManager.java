@@ -362,7 +362,7 @@ public class EnchantManager {
     private static int correctTooltipWidth(int maxTooltipWidth) {
         // Figure out whether the item tooltip is gonna wrap, and if so, try to make our enchantments wrap
         final Window window = MC.getWindow();
-        final int mouseX = (int) MC.mouseHandler.xpos();
+        final int mouseX = (int) MC.mouseHandler.getScaledXPos(window);
         int tooltipX = mouseX + 12;
         if (tooltipX + maxTooltipWidth + 4 > window.getGuiScaledWidth()) {
             tooltipX = mouseX - 16 - maxTooltipWidth;
